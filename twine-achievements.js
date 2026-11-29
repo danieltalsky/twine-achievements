@@ -1,5 +1,5 @@
 /*
- * twine-achievements 0.2.0 | MIT License
+ * twine-achievements 0.3.0 | MIT License
  * Copyright (c) 2026 twine-achievements contributors
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy

@@ -4,12 +4,12 @@
 
 You wrote a whole ending for the one player who would follow a suspicious goose. Give that player **Goose Accomplice**. They’ve earned it.
 
-Drop two files into your Harlowe story and start naming achievements. Put a few on the list for players to chase. Keep the goose a surprise. Unlocks carry over when players start again, so yes, they can go for **Platinum**.
+Drop two files into your Harlowe or Snowman story and start naming achievements. Put a few on the list for players to chase. Keep the goose a surprise. Unlocks carry over when players start again, so yes, they can go for **Platinum**.
 
 ## Try it in a story
 
-- **The Lighthouse** is about as small as a game with achievements gets. Make one choice, reach one of two endings, and open **Achievements**. Then try the other route and see the list fill in. [Play The Lighthouse](https://danieltalsky.github.io/twine-achievements/the-lighthouse/)
-- **Impasto Pasta** is a longer, illustrated adventure about a stroll that gets very strange before dinner. Each of its nine endings serves a different supper. How many can you find? [Play Impasto Pasta](https://danieltalsky.github.io/twine-achievements/impasto-pasta/)
+- **The Lighthouse** is about as small as a game with achievements gets. Make one choice, reach one of two endings, and open **Achievements**. Then try the other route and see the list fill in. [Play in Harlowe](https://danieltalsky.github.io/twine-achievements/the-lighthouse/) · [Play in Snowman](https://danieltalsky.github.io/twine-achievements/the-lighthouse-snowman/)
+- **Impasto Pasta** is a longer, illustrated adventure about a stroll that gets very strange before dinner. Each of its nine endings serves a different supper. How many can you find? [Play in Harlowe](https://danieltalsky.github.io/twine-achievements/impasto-pasta/) · [Play in Snowman](https://danieltalsky.github.io/twine-achievements/impasto-pasta-snowman/)
 
 ## Give your story its first achievement
 
@@ -49,6 +49,22 @@ Put `[[Achievements]]` wherever you want players to open the list. Play the stor
 To add more achievements, give each one its own line in the setup, with a comma between entries. Give each achievement a different `id`, then paste an unlock line into the appropriate passage. If two routes earn the same achievement, use the same `id` on both routes.
 
 If you’d like to look at a finished story in Twine, use **Library → Import** to open the Lighthouse example. It already has the add-on, two endings, and an Achievements passage. [Importable Lighthouse example](examples/the-lighthouse.twee) · [Twine import instructions](https://twinery.org/reference/en/story-library/creating.html)
+
+## Use Snowman
+
+In a **Snowman 2.1.1** story, paste the same JavaScript, CSS, and achievement definitions. At the bottom of Story JavaScript, after creating `window.achievements`, add a handler to fill the list after each passage appears.
+
+```js
+$(window).on("sm.passage.shown", () => window.achievements.renderAchievements());
+```
+
+In the passage that earns an achievement, use a Snowman template block.
+
+```html
+<% window.achievements.unlock("lantern-lit"); %>
+```
+
+Put `<div data-achievements-list></div>` in your Achievements passage. The handler fills it whenever players visit. The Snowman Lighthouse example includes both endings, the list, and a restart button. [Importable Snowman example](examples/the-lighthouse-snowman.twee) · [Snowman passage events](https://videlais.github.io/snowman/2/events/passage_events/)
 
 ## What’s worth an achievement?
 
@@ -93,11 +109,13 @@ When testing a published story, earn an achievement, revisit its passage, and lo
 - `isUnlocked(id)` checks whether an achievement has been earned.
 - `renderAchievements(root)` fills the achievements lists below `root`, which defaults to the document. A first unlock also refreshes lists already on the page.
 
-For other story formats, call `TwineAchievements.create({ ifid, achievements, hideLocked, platinum, toastFontSource })` with an explicit story IFID. Use the same methods from that format’s passage or menu code.
+For integrations that supply their own story identifier, call `TwineAchievements.create({ ifid, achievements, hideLocked, platinum, toastFontSource })` with an explicit IFID. Use the same methods from that format’s passage or menu code.
 
 ### Rebuild the examples
 
 - With Tweego and Harlowe 3.3.3 installed, run `tweego -o docs/the-lighthouse/index.html examples/the-lighthouse.twee` from this repository to rebuild The Lighthouse.
+- With Tweego and [Snowman 2.1.1](https://videlais.github.io/story-formats-archive/official/twine2/snowman/2.1.1/format.js) installed, run `tweego -o docs/the-lighthouse-snowman/index.html examples/the-lighthouse-snowman.twee` to rebuild the Snowman edition.
 - Run `.\story.ps1 publish` in the Impasto Pasta project. Copy `dist/harlowe/index.html` and `dist/harlowe/img/` together to `docs/impasto-pasta/`. Its editable Twee and PNG masters live in the Impasto Pasta project.
+- Run `.\story.ps1 publish -Format Snowman` in that same project. Copy `dist/snowman/index.html` and `dist/snowman/img/` together to `docs/impasto-pasta-snowman/`.
 
 GitHub Pages publishes the `docs/` folder on `main`. [GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) · [MIT license](LICENSE)
