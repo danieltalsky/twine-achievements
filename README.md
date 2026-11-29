@@ -1,8 +1,6 @@
 # twine-achievements
 
-<table>
-  <tr><td>🏆 &nbsp; <strong>You've added achievements to your Twine game.</strong></td></tr>
-</table>
+![Achievement unlocked! You've added achievements to your Twine game.](docs/achievement-toast.svg)
 
 You wrote a whole ending for the one player who would follow a suspicious goose. Give that player **Goose Accomplice**. They’ve earned it.
 
