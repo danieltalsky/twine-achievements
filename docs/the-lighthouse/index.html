@@ -9,7 +9,53 @@
 </head>
 <body>
 <tw-story><noscript><tw-noscript>JavaScript needs to be enabled to play The Lighthouse.</tw-noscript></noscript></tw-story>
-<!-- UUID://87EBF750-B2E8-4CD3-A54F-84917BFCBB91// --><tw-storydata name="The Lighthouse" startnode="1" creator="Tweego" creator-version="2.1.1+81d1d71" ifid="87EBF750-B2E8-4CD3-A54F-84917BFCBB91" zoom="1" format="Harlowe" format-version="3.3.3" options="" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">/* twine-achievements 0.6.0 | MIT */
+<!-- UUID://87EBF750-B2E8-4CD3-A54F-84917BFCBB91// --><tw-storydata name="The Lighthouse" startnode="1" creator="Tweego" creator-version="2.1.1+81d1d71" ifid="87EBF750-B2E8-4CD3-A54F-84917BFCBB91" zoom="1" format="Harlowe" format-version="3.3.3" options="" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">.lighthouse-journal {
+  margin-block-start: 2rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid #d6cdba;
+}
+
+.lighthouse-journal button,
+.lighthouse-journal-dialog button {
+  display: inline-block;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid #c9bc9c;
+  border-radius: 2rem;
+  background: #f7f4ec;
+  color: #514630;
+  font-size: 1rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.lighthouse-journal button:is(:hover, :focus-visible),
+.lighthouse-journal-dialog button:is(:hover, :focus-visible) {
+  background: #ede6d6;
+  text-decoration: underline;
+}
+
+.lighthouse-journal-dialog {
+  box-sizing: border-box;
+  width: min(34rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 1.25rem;
+  border: 1px solid #c9bc9c;
+  border-radius: 0.75rem;
+}
+
+.lighthouse-journal-dialog form {
+  text-align: end;
+}
+
+.lighthouse-journal-dialog h2 {
+  margin-block-start: 0;
+}
+
+.lighthouse-journal-dialog::backdrop {
+  background: rgb(35 30 23 / 45%);
+}
+
+/* twine-achievements 0.6.0 | MIT */
 :is([data-achievements-list], [data-achievement-journal])
   :is(.ta-achievements-count, .ta-journal-count) {
   margin-block: 0 0.4em;
@@ -401,15 +447,21 @@ window.achievements = window.TwineAchievements.createForTwine([
 
 [[Climb the tower-&gt;Tower]]
 [[Walk down to the shore-&gt;Shore]]
-[[Achievements]]</tw-passagedata><tw-passagedata pid="2" name="Tower" tags="" position="150,250" size="100,100">&lt;script&gt;window.achievements.unlock(&quot;lantern-lit&quot;);&lt;/script&gt;
+
+(display: &quot;Story journal&quot;)</tw-passagedata><tw-passagedata pid="2" name="Tower" tags="" position="150,250" size="100,100">&lt;script&gt;window.achievements.unlock(&quot;lantern-lit&quot;);&lt;/script&gt;
 You coax the lamp back to life. A fishing boat answers with a flash from the bay.
 
-[[Achievements]]
-[[Try another route-&gt;Start]]</tw-passagedata><tw-passagedata pid="3" name="Shore" tags="" position="300,250" size="100,100">&lt;script&gt;window.achievements.unlock(&quot;first-light&quot;);&lt;/script&gt;
+[[Try another route-&gt;Start]]
+
+(display: &quot;Story journal&quot;)</tw-passagedata><tw-passagedata pid="3" name="Shore" tags="" position="300,250" size="100,100">&lt;script&gt;window.achievements.unlock(&quot;first-light&quot;);&lt;/script&gt;
 You guide the last boat in with a hand lantern. By the time it docks, the sky is pale.
 
-[[Achievements]]
-[[Try another route-&gt;Start]]</tw-passagedata><tw-passagedata pid="4" name="Achievements" tags="" position="450,250" size="100,100">## Achievements
+[[Try another route-&gt;Start]]
+
+(display: &quot;Story journal&quot;)</tw-passagedata><tw-passagedata pid="4" name="Story journal" tags="" position="450,100" size="100,100">&lt;nav class=&quot;lighthouse-journal&quot; aria-label=&quot;Story journal&quot;&gt;&lt;button type=&quot;button&quot; aria-haspopup=&quot;dialog&quot; onclick=&quot;this.closest(&#39;tw-passage&#39;).querySelector(&#39;.lighthouse-journal-dialog&#39;).showModal()&quot;&gt;Achievements&lt;/button&gt;&lt;/nav&gt;
+&lt;dialog class=&quot;lighthouse-journal-dialog&quot; aria-label=&quot;Achievements&quot;&gt;&lt;form method=&quot;dialog&quot;&gt;&lt;button autofocus&gt;Back to story&lt;/button&gt;&lt;/form&gt;
+(display: &quot;Achievements&quot;)
+&lt;/dialog&gt;</tw-passagedata><tw-passagedata pid="5" name="Achievements" tags="" position="450,250" size="100,100">## Achievements
 
 &lt;div data-achievements-list&gt;&lt;/div&gt;
 &lt;script&gt;setTimeout(() =&gt; window.achievements.renderAchievements(), 0);&lt;/script&gt;
