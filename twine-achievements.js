@@ -1,5 +1,5 @@
 /*
- * twine-achievements 0.4.0 | MIT License
+ * twine-achievements 0.5.0 | MIT License
  * Copyright (c) 2026 twine-achievements contributors
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -40,7 +40,6 @@
         for (const tier of tiers) {
           try {
             if (window[tier].getItem(prefix + id) === "1") {
-              memory.add(id);
               return true;
             }
           } catch {
@@ -51,7 +50,6 @@
       },
 
       remember(id) {
-        memory.add(id);
         // A separate key for each ID keeps writes from replacing other unlocks.
         for (const tier of tiers) {
           try {
@@ -61,6 +59,25 @@
             if (storage.getItem(key) === "1") return;
           } catch {
             // Try the next tier if the browser prevents saving or reading the unlock.
+          }
+        }
+        memory.add(id);
+      },
+
+      clear() {
+        memory.clear();
+        for (const tier of tiers) {
+          try {
+            const storage = window[tier];
+            // Removing a key can reorder the remaining indexes.
+            const keys = [];
+            for (let i = 0; i < storage.length; i++) {
+              const key = storage.key(i);
+              if (key?.startsWith(prefix)) keys.push(key);
+            }
+            for (const key of keys) storage.removeItem(key);
+          } catch {
+            // The other storage tier may still be available.
           }
         }
       }
@@ -83,14 +100,14 @@
     document.body.append(status);
 
     const messages = [];
-    let showing = false;
+    let timer;
 
     function showNext() {
-      showing = messages.length > 0;
-      if (!showing) return;
+      timer = undefined;
+      if (!messages.length) return;
 
       // Leave the live region empty briefly before inserting a new announcement.
-      window.setTimeout(() => {
+      timer = window.setTimeout(() => {
         if (fontSource) {
           const font = window.getComputedStyle(fontSource);
           for (const property of ["font-family", "font-size", "font-style", "font-weight"]) {
@@ -104,16 +121,24 @@
         message.append(`Achievement unlocked: ${name}`);
         status.append(message);
 
-        window.setTimeout(() => {
+        timer = window.setTimeout(() => {
           message.remove();
           showNext();
         }, 3500);
       }, 50);
     }
 
-    return (achievement) => {
-      messages.push(achievement);
-      if (!showing) showNext();
+    return {
+      enqueue(achievement) {
+        messages.push(achievement);
+        if (timer === undefined) showNext();
+      },
+      clear() {
+        window.clearTimeout(timer);
+        timer = undefined;
+        messages.length = 0;
+        status.replaceChildren();
+      }
     };
   }
 
@@ -196,7 +221,7 @@
 
     function award(id) {
       storage.remember(id);
-      toast(definitions.get(id));
+      toast.enqueue(definitions.get(id));
     }
 
     function awardPlatinum() {
@@ -219,6 +244,11 @@
     return Object.freeze({
       unlock,
       isUnlocked,
+      resetAchievements() {
+        storage.clear();
+        toast.clear();
+        renderAchievements();
+      },
       renderAchievements,
       renderJournals: renderAchievements
     });

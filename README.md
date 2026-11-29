@@ -131,6 +131,8 @@ In **Story → Stylesheet**, set `--ta-toast-background` and `--ta-toast-color` 
 
 Use `[data-achievements-list]` to style the container, `.ta-achievements-list` to style the list, and `.ta-achievements-list li[data-unlocked="false"]` to style locked entries.
 
+To give every entry the same border, padding, and colors as an unlock toast, use `<div data-achievements-list="toasts"></div>`. Impasto Pasta uses this layout for its bullet-free list.
+
 ### How progress is saved
 
 The add-on reads the story’s IFID (its identifier in Twine) and saves each unlock in the player’s browser on the site hosting the story. It uses the first storage option available.
@@ -150,8 +152,9 @@ To test persistence, serve the published story over HTTP or HTTPS, earn an achie
 | `unlock(id)` | Awards the achievement, queues its toast, and refreshes any visible lists. Returns `true` on the first award and `false` for a repeat, an unknown ID, or the automatic Platinum ID. |
 | `isUnlocked(id)` | Returns whether the player has earned that achievement. |
 | `renderAchievements(root)` | Fills each list below `root`. Omit `root` to search the whole document. |
+| `resetAchievements()` | Clears this story’s saved achievements, dismisses queued unlock toasts, and refreshes visible lists. The player stays at the current passage and can earn the achievements again. |
 
-For an integration that supplies its own story identifier, use `TwineAchievements.create({ ifid, achievements, hideLocked, platinum, platinumIcon, toastFontSource })`. The returned object provides the same three methods.
+For an integration that supplies its own story identifier, use `TwineAchievements.create({ ifid, achievements, hideLocked, platinum, platinumIcon, toastFontSource })`. The returned object provides the same methods.
 
 ### Rebuild the examples
 

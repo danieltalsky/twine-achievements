@@ -1,4 +1,4 @@
-/* twine-achievements 0.4.0 | MIT */
+/* twine-achievements 0.5.0 | MIT */
 :is([data-achievements-list], [data-achievement-journal])
   :is(.ta-achievements-count, .ta-journal-count) {
   margin-block: 0 0.4em;
@@ -24,7 +24,15 @@
   pointer-events: none;
 }
 
-.ta-toast > span {
+[data-achievements-list="toasts"] .ta-achievements-list {
+  display: grid;
+  gap: 0.5em;
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.ta-toast > span,
+[data-achievements-list="toasts"] .ta-achievements-list > li {
   display: block;
   padding: 0.55em 0.8em;
   border: 1px solid currentColor;
