@@ -61,7 +61,7 @@ Create a passage named `Achievements` and paste in the following.
 ```html
 ## Achievements
 
-<div data-achievements-list></div>
+<div data-achievements-list=""></div>
 ```
 
 At the bottom of **Story → JavaScript**, after the achievement definition, add this line once. Snowman fires the event after a passage appears, so the list will be ready to fill each time the player opens it. [Snowman passage events](https://videlais.github.io/snowman/2/events/passage_events/)

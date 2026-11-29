@@ -17,6 +17,29 @@
   margin: 2rem auto;
 }
 
+.lighthouse-journal {
+  margin-block-start: 2rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid #d6cdba;
+}
+
+.lighthouse-journal a {
+  display: inline-block;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid #c9bc9c;
+  border-radius: 2rem;
+  background: #f7f4ec;
+  color: #514630;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.lighthouse-journal a:is(:hover, :focus-visible) {
+  background: #ede6d6;
+  text-decoration: underline;
+}
+
 /* twine-achievements 0.6.0 | MIT */
 :is([data-achievements-list], [data-achievement-journal])
   :is(.ta-achievements-count, .ta-journal-count) {
@@ -411,17 +434,20 @@ $(window).on("sm.passage.shown", () => window.achievements.renderAchievements())
 
 - [[Climb the tower-&gt;Tower]]
 - [[Walk down to the shore-&gt;Shore]]
-- [[Achievements]]</tw-passagedata><tw-passagedata pid="2" name="Tower" tags="" position="150,250" size="100,100">&lt;% window.achievements.unlock(&quot;lantern-lit&quot;); %&gt;
+
+&lt;nav class=&quot;lighthouse-journal&quot; aria-label=&quot;Story journal&quot;&gt;[[Achievements]]&lt;/nav&gt;</tw-passagedata><tw-passagedata pid="2" name="Tower" tags="" position="150,250" size="100,100">&lt;% window.achievements.unlock(&quot;lantern-lit&quot;); %&gt;
 You coax the lamp back to life. A fishing boat answers with a flash from the bay.
 
-- [[Achievements]]
-- [[Try another route-&gt;Start]]</tw-passagedata><tw-passagedata pid="3" name="Shore" tags="" position="300,250" size="100,100">&lt;% window.achievements.unlock(&quot;first-light&quot;); %&gt;
+- [[Try another route-&gt;Start]]
+
+&lt;nav class=&quot;lighthouse-journal&quot; aria-label=&quot;Story journal&quot;&gt;[[Achievements]]&lt;/nav&gt;</tw-passagedata><tw-passagedata pid="3" name="Shore" tags="" position="300,250" size="100,100">&lt;% window.achievements.unlock(&quot;first-light&quot;); %&gt;
 You guide the last boat in with a hand lantern. By the time it docks, the sky is pale.
 
-- [[Achievements]]
-- [[Try another route-&gt;Start]]</tw-passagedata><tw-passagedata pid="4" name="Achievements" tags="" position="450,250" size="100,100">## Achievements
+- [[Try another route-&gt;Start]]
 
-&lt;div data-achievements-list&gt;&lt;/div&gt;
+&lt;nav class=&quot;lighthouse-journal&quot; aria-label=&quot;Story journal&quot;&gt;[[Achievements]]&lt;/nav&gt;</tw-passagedata><tw-passagedata pid="4" name="Achievements" tags="" position="450,250" size="100,100">## Achievements
+
+&lt;div data-achievements-list=&quot;&quot;&gt;&lt;/div&gt;
 
 - [[Try another route-&gt;Start]]
 &lt;button type=&quot;button&quot; onclick=&quot;window.location.reload()&quot;&gt;Restart story&lt;/button&gt;</tw-passagedata></tw-storydata>	

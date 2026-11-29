@@ -303,6 +303,29 @@ tw-story {
   margin: 2rem auto;
 }
 
+.lighthouse-journal {
+  margin-block-start: 2rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid #d6cdba;
+}
+
+.lighthouse-journal a {
+  display: inline-block;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid #c9bc9c;
+  border-radius: 2rem;
+  background: #f7f4ec;
+  color: #514630;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.lighthouse-journal a:is(:hover, :focus-visible) {
+  background: #ede6d6;
+  text-decoration: underline;
+}
+
 /* twine-achievements 0.6.0 | MIT */
 :is([data-achievements-list], [data-achievement-journal])
   :is(.ta-achievements-count, .ta-journal-count) {
@@ -411,26 +434,29 @@ A storm has put out the lighthouse lamp. The tide is still coming in.
 
 - [[Climb the tower->Tower]]
 - [[Walk down to the shore->Shore]]
-- [[Achievements]]
+
+<nav class="lighthouse-journal" aria-label="Story journal">[[Achievements]]</nav>
 
 :: Tower {"position":"150,250","size":"100,100"}
 <% window.achievements.unlock("lantern-lit"); %>
 You coax the lamp back to life. A fishing boat answers with a flash from the bay.
 
-- [[Achievements]]
 - [[Try another route->Start]]
+
+<nav class="lighthouse-journal" aria-label="Story journal">[[Achievements]]</nav>
 
 :: Shore {"position":"300,250","size":"100,100"}
 <% window.achievements.unlock("first-light"); %>
 You guide the last boat in with a hand lantern. By the time it docks, the sky is pale.
 
-- [[Achievements]]
 - [[Try another route->Start]]
+
+<nav class="lighthouse-journal" aria-label="Story journal">[[Achievements]]</nav>
 
 :: Achievements {"position":"450,250","size":"100,100"}
 ## Achievements
 
-<div data-achievements-list></div>
+<div data-achievements-list=""></div>
 
 - [[Try another route->Start]]
 <button type="button" onclick="window.location.reload()">Restart story</button>
