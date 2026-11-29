@@ -133,6 +133,10 @@ Use `[data-achievements-list]` to style the container, `.ta-achievements-list` t
 
 To give every entry the same border, padding, and colors as an unlock toast, use `<div data-achievements-list="toasts"></div>`. Impasto Pasta uses this layout for its bullet-free list.
 
+Add the `data-group-by-state` attribute to put unlocked achievements first and show a divider above each group. Each group keeps definition order. Icons have a framed background in the list and toast. To choose colors for a particular award, set `--ta-icon-light`, `--ta-icon-dark`, and `--ta-icon-rim` on its `[data-achievement-id="…"]` selector.
+
+Each unlock toast slides up from the bottom. Players who request reduced motion see it appear in place.
+
 ### How progress is saved
 
 The add-on reads the story’s IFID (its identifier in Twine) and saves each unlock in the player’s browser on the site hosting the story. It uses the first storage option available.

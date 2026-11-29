@@ -6,7 +6,7 @@ The Lighthouse (Snowman)
 
 :: Story JavaScript [script]
 /*
- * twine-achievements 0.3.0 | MIT License
+ * twine-achievements 0.6.0 | MIT License
  * Copyright (c) 2026 twine-achievements contributors
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -47,7 +47,6 @@ The Lighthouse (Snowman)
         for (const tier of tiers) {
           try {
             if (window[tier].getItem(prefix + id) === "1") {
-              memory.add(id);
               return true;
             }
           } catch {
@@ -58,7 +57,6 @@ The Lighthouse (Snowman)
       },
 
       remember(id) {
-        memory.add(id);
         // A separate key for each ID keeps writes from replacing other unlocks.
         for (const tier of tiers) {
           try {
@@ -70,8 +68,35 @@ The Lighthouse (Snowman)
             // Try the next tier if the browser prevents saving or reading the unlock.
           }
         }
+        memory.add(id);
+      },
+
+      clear() {
+        memory.clear();
+        for (const tier of tiers) {
+          try {
+            const storage = window[tier];
+            // Removing a key can reorder the remaining indexes.
+            const keys = [];
+            for (let i = 0; i < storage.length; i++) {
+              const key = storage.key(i);
+              if (key?.startsWith(prefix)) keys.push(key);
+            }
+            for (const key of keys) storage.removeItem(key);
+          } catch {
+            // The other storage tier may still be available.
+          }
+        }
       }
     };
+  }
+
+  function createIcon(src) {
+    const image = document.createElement("img");
+    image.className = "ta-achievement-icon";
+    image.alt = "";
+    image.src = src;
+    return image;
   }
 
   function createToast(fontSource) {
@@ -82,14 +107,14 @@ The Lighthouse (Snowman)
     document.body.append(status);
 
     const messages = [];
-    let showing = false;
+    let timer;
 
     function showNext() {
-      showing = messages.length > 0;
-      if (!showing) return;
+      timer = undefined;
+      if (!messages.length) return;
 
       // Leave the live region empty briefly before inserting a new announcement.
-      window.setTimeout(() => {
+      timer = window.setTimeout(() => {
         if (fontSource) {
           const font = window.getComputedStyle(fontSource);
           for (const property of ["font-family", "font-size", "font-style", "font-weight"]) {
@@ -98,26 +123,37 @@ The Lighthouse (Snowman)
         }
 
         const message = document.createElement("span");
-        message.textContent = messages.shift();
+        const { id, name, icon } = messages.shift();
+        message.dataset.achievementId = id;
+        if (icon) message.append(createIcon(icon));
+        message.append(`Achievement unlocked: ${name}`);
         status.append(message);
 
-        window.setTimeout(() => {
+        timer = window.setTimeout(() => {
           message.remove();
           showNext();
         }, 3500);
       }, 50);
     }
 
-    return (name) => {
-      messages.push(`Achievement unlocked: ${name}`);
-      if (!showing) showNext();
+    return {
+      enqueue(achievement) {
+        messages.push(achievement);
+        if (timer === undefined) showNext();
+      },
+      clear() {
+        window.clearTimeout(timer);
+        timer = undefined;
+        messages.length = 0;
+        status.replaceChildren();
+      }
     };
   }
 
-  function create({ ifid, achievements, hideLocked = true, platinum = true, toastFontSource }) {
+  function create({ ifid, achievements, hideLocked = true, platinum = true, platinumIcon, toastFontSource }) {
     const definitions = new Map();
     const defaultVisibility = hideLocked ? "hidden" : "named";
-    for (const { id, name, visibility = defaultVisibility } of achievements) {
+    for (const { id, name, icon, description, visibility = defaultVisibility } of achievements) {
       if (typeof id !== "string" || !id.trim() || typeof name !== "string" || !name.trim()) {
         throw new TypeError("Each achievement needs a non-empty id and name.");
       }
@@ -127,8 +163,7 @@ The Lighthouse (Snowman)
       if (visibility !== "named" && visibility !== "hidden") {
         throw new TypeError(`Achievement "${id}" needs visibility "named" or "hidden".`);
       }
-      const lockedName = visibility === "named" ? `${name} (locked)` : "Undiscovered achievement";
-      definitions.set(id, { name, lockedName });
+      definitions.set(id, { id, name, icon, description, visibility });
     }
 
     const hasPlatinum = platinum && definitions.size > 0;
@@ -137,8 +172,11 @@ The Lighthouse (Snowman)
     }
     const requiredIds = hasPlatinum ? [...definitions.keys()] : [];
     if (hasPlatinum) definitions.set(platinumId, {
+      id: platinumId,
       name: "Platinum",
-      lockedName: "Platinum (unlock all other achievements)"
+      visibility: "named",
+      description: "Unlock all other achievements.",
+      icon: platinumIcon
     });
 
     const storage = createStorage(ifid?.trim().toUpperCase());
@@ -156,15 +194,28 @@ The Lighthouse (Snowman)
       list.className = "ta-achievements-list ta-journal-list";
       let unlockedCount = 0;
 
-      for (const [id, { name, lockedName }] of definitions) {
+      for (const [id, { name, icon, description, visibility }] of definitions) {
         const unlocked = isUnlocked(id);
         const item = document.createElement("li");
         item.dataset.unlocked = String(unlocked);
-        if (unlocked) {
-          unlockedCount++;
-          item.textContent = name;
+        if (unlocked) unlockedCount++;
+        if (unlocked || visibility === "named") {
+          item.dataset.achievementId = id;
+          const entry = document.createElement("span");
+          entry.className = "ta-achievement-entry";
+          if (icon) entry.append(createIcon(icon));
+          const label = document.createElement("span");
+          label.textContent = unlocked ? name : `${name} (locked)`;
+          if (description) {
+            const hint = document.createElement("span");
+            hint.className = "ta-achievement-description";
+            hint.textContent = description;
+            label.append(hint);
+          }
+          entry.append(label);
+          item.append(entry);
         } else {
-          item.textContent = lockedName;
+          item.textContent = "Hidden Achievement";
         }
         list.append(item);
       }
@@ -174,13 +225,30 @@ The Lighthouse (Snowman)
       count.textContent = `${unlockedCount} of ${definitions.size} achievements unlocked`;
 
       for (const target of targets) {
-        target.replaceChildren(count.cloneNode(true), list.cloneNode(true));
+        const entries = list.cloneNode(true);
+        if (!target.hasAttribute("data-group-by-state")) {
+          target.replaceChildren(count.cloneNode(true), entries);
+          continue;
+        }
+        const groups = document.createDocumentFragment();
+        for (const [state, title] of [["true", "Unlocked"], ["false", "Locked"]]) {
+          const rows = entries.querySelectorAll(`[data-unlocked="${state}"]`);
+          if (!rows.length) continue;
+          const heading = document.createElement("h2");
+          heading.className = "ta-achievements-group";
+          heading.textContent = title;
+          const group = list.cloneNode(false);
+          group.setAttribute("aria-label", title);
+          group.append(...rows);
+          groups.append(heading, group);
+        }
+        target.replaceChildren(count.cloneNode(true), groups);
       }
     }
 
     function award(id) {
       storage.remember(id);
-      toast(definitions.get(id).name);
+      toast.enqueue(definitions.get(id));
     }
 
     function awardPlatinum() {
@@ -203,6 +271,11 @@ The Lighthouse (Snowman)
     return Object.freeze({
       unlock,
       isUnlocked,
+      resetAchievements() {
+        storage.clear();
+        toast.clear();
+        renderAchievements();
+      },
       renderAchievements,
       renderJournals: renderAchievements
     });
@@ -230,7 +303,7 @@ tw-story {
   margin: 2rem auto;
 }
 
-/* twine-achievements 0.3.0 | MIT */
+/* twine-achievements 0.6.0 | MIT */
 :is([data-achievements-list], [data-achievement-journal])
   :is(.ta-achievements-count, .ta-journal-count) {
   margin-block: 0 0.4em;
@@ -256,7 +329,15 @@ tw-story {
   pointer-events: none;
 }
 
-.ta-toast > span {
+[data-achievements-list="toasts"] .ta-achievements-list {
+  display: grid;
+  gap: 0.5em;
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.ta-toast > span,
+[data-achievements-list="toasts"] .ta-achievements-list > li {
   display: block;
   padding: 0.55em 0.8em;
   border: 1px solid currentColor;
@@ -264,6 +345,65 @@ tw-story {
   background: var(--ta-toast-background, #222);
   color: var(--ta-toast-color, #fff);
   overflow-wrap: anywhere;
+}
+
+.ta-achievement-entry,
+.ta-toast > span:has(> .ta-achievement-icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+
+.ta-achievement-icon {
+  box-sizing: border-box;
+  inline-size: 2.8em;
+  block-size: 2.8em;
+  padding: 0.19em;
+  border: 1px solid var(--ta-icon-rim, #c3a980);
+  border-radius: 0.4em;
+  background: radial-gradient(ellipse at 32% 20%, var(--ta-icon-light, #806849), var(--ta-icon-dark, #30251e));
+  box-shadow: inset 0 0 0 2px #ffffff12, 0 1px 3px #0006;
+  object-fit: contain;
+  flex: none;
+}
+
+.ta-achievements-list [data-unlocked="false"] .ta-achievement-icon {
+  filter: grayscale(1);
+  opacity: 0.62;
+}
+
+.ta-achievement-description {
+  display: block;
+  font-size: 0.85em;
+}
+
+.ta-achievements-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  margin: 1em 0 0.5em;
+  font: inherit;
+  font-weight: bold;
+}
+
+.ta-achievements-group::after {
+  content: "";
+  flex: 1;
+  border-block-start: 1px solid currentColor;
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ta-toast > span {
+    animation: ta-toast-rise 420ms cubic-bezier(.18, .8, .22, 1) both;
+  }
+}
+
+@keyframes ta-toast-rise {
+  from { transform: translateY(calc(100% + max(1rem, env(safe-area-inset-bottom)))); }
+  to { transform: translateY(0); }
 }
 
 :: Start {"position":"300,100","size":"100,100"}

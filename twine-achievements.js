@@ -1,5 +1,5 @@
 /*
- * twine-achievements 0.5.0 | MIT License
+ * twine-achievements 0.6.0 | MIT License
  * Copyright (c) 2026 twine-achievements contributors
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -116,7 +116,8 @@
         }
 
         const message = document.createElement("span");
-        const { name, icon } = messages.shift();
+        const { id, name, icon } = messages.shift();
+        message.dataset.achievementId = id;
         if (icon) message.append(createIcon(icon));
         message.append(`Achievement unlocked: ${name}`);
         status.append(message);
@@ -155,7 +156,7 @@
       if (visibility !== "named" && visibility !== "hidden") {
         throw new TypeError(`Achievement "${id}" needs visibility "named" or "hidden".`);
       }
-      definitions.set(id, { name, icon, description, visibility });
+      definitions.set(id, { id, name, icon, description, visibility });
     }
 
     const hasPlatinum = platinum && definitions.size > 0;
@@ -164,6 +165,7 @@
     }
     const requiredIds = hasPlatinum ? [...definitions.keys()] : [];
     if (hasPlatinum) definitions.set(platinumId, {
+      id: platinumId,
       name: "Platinum",
       visibility: "named",
       description: "Unlock all other achievements.",
@@ -191,6 +193,7 @@
         item.dataset.unlocked = String(unlocked);
         if (unlocked) unlockedCount++;
         if (unlocked || visibility === "named") {
+          item.dataset.achievementId = id;
           const entry = document.createElement("span");
           entry.className = "ta-achievement-entry";
           if (icon) entry.append(createIcon(icon));
@@ -215,7 +218,24 @@
       count.textContent = `${unlockedCount} of ${definitions.size} achievements unlocked`;
 
       for (const target of targets) {
-        target.replaceChildren(count.cloneNode(true), list.cloneNode(true));
+        const entries = list.cloneNode(true);
+        if (!target.hasAttribute("data-group-by-state")) {
+          target.replaceChildren(count.cloneNode(true), entries);
+          continue;
+        }
+        const groups = document.createDocumentFragment();
+        for (const [state, title] of [["true", "Unlocked"], ["false", "Locked"]]) {
+          const rows = entries.querySelectorAll(`[data-unlocked="${state}"]`);
+          if (!rows.length) continue;
+          const heading = document.createElement("h2");
+          heading.className = "ta-achievements-group";
+          heading.textContent = title;
+          const group = list.cloneNode(false);
+          group.setAttribute("aria-label", title);
+          group.append(...rows);
+          groups.append(heading, group);
+        }
+        target.replaceChildren(count.cloneNode(true), groups);
       }
     }
 
