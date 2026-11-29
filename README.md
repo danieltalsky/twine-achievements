@@ -89,9 +89,27 @@ Give each achievement a unique `id`. In the shore ending, use the unlock line fo
 
 ### Decide what players can see
 
-The list follows definition order. Before players reach either ending, the named entry reads **The Lantern Lit (locked)**. The hidden one reads **Undiscovered achievement** until someone reaches the shore and reveals **The First Light**.
+The list follows definition order. A named entry shows its name followed by **(locked)** and its optional description. A hidden entry reads **Hidden Achievement** until the player earns it and reveals its name, description, and icon.
 
 Entries default to hidden. To show names by default, pass `{ hideLocked: false }` as the second argument to `createForTwine`. An explicit `visibility` on an entry always wins.
+
+### Add an icon and an unlock condition
+
+Use `description` for a short instruction in the list and `icon` for an image URL. Relative URLs resolve from the published story HTML. Include the image files when you publish.
+
+```js
+window.achievements = window.TwineAchievements.createForTwine([
+  {
+    id: "pasta-pink-ravioli",
+    name: "Pink ravioli",
+    visibility: "named",
+    description: "Hold the flower over the family’s table and stay for a raviolo.",
+    icon: "img/achievement-icons/pink-ravioli.png"
+  }
+], { platinumIcon: "img/achievement-icons/platinum.png" });
+```
+
+Named icons appear dimmed while locked. Earning the achievement shows its icon in full color in the list and in its unlock toast. Omit either image option for a text-only entry or Platinum award.
 
 ### Choose whether to award Platinum
 
@@ -133,7 +151,7 @@ To test persistence, serve the published story over HTTP or HTTPS, earn an achie
 | `isUnlocked(id)` | Returns whether the player has earned that achievement. |
 | `renderAchievements(root)` | Fills each list below `root`. Omit `root` to search the whole document. |
 
-For an integration that supplies its own story identifier, use `TwineAchievements.create({ ifid, achievements, hideLocked, platinum, toastFontSource })`. The returned object provides the same three methods.
+For an integration that supplies its own story identifier, use `TwineAchievements.create({ ifid, achievements, hideLocked, platinum, platinumIcon, toastFontSource })`. The returned object provides the same three methods.
 
 ### Rebuild the examples
 

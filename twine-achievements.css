@@ -1,4 +1,4 @@
-/* twine-achievements 0.3.0 | MIT */
+/* twine-achievements 0.4.0 | MIT */
 :is([data-achievements-list], [data-achievement-journal])
   :is(.ta-achievements-count, .ta-journal-count) {
   margin-block: 0 0.4em;
@@ -32,4 +32,30 @@
   background: var(--ta-toast-background, #222);
   color: var(--ta-toast-color, #fff);
   overflow-wrap: anywhere;
+}
+
+.ta-achievement-entry,
+.ta-toast > span:has(> .ta-achievement-icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+
+.ta-achievement-icon {
+  inline-size: 2em;
+  block-size: 2em;
+  object-fit: contain;
+  flex: none;
+}
+
+.ta-achievements-list [data-unlocked="false"] .ta-achievement-icon {
+  filter: saturate(0.4);
+  opacity: 0.75;
+}
+
+.ta-achievement-description {
+  display: block;
+  font-size: 0.85em;
 }

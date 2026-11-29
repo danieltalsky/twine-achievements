@@ -1,5 +1,5 @@
 /*
- * twine-achievements 0.3.0 | MIT License
+ * twine-achievements 0.4.0 | MIT License
  * Copyright (c) 2026 twine-achievements contributors
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -67,6 +67,14 @@
     };
   }
 
+  function createIcon(src) {
+    const image = document.createElement("img");
+    image.className = "ta-achievement-icon";
+    image.alt = "";
+    image.src = src;
+    return image;
+  }
+
   function createToast(fontSource) {
     const status = document.createElement("div");
     status.className = "ta-toast";
@@ -91,7 +99,9 @@
         }
 
         const message = document.createElement("span");
-        message.textContent = messages.shift();
+        const { name, icon } = messages.shift();
+        if (icon) message.append(createIcon(icon));
+        message.append(`Achievement unlocked: ${name}`);
         status.append(message);
 
         window.setTimeout(() => {
@@ -101,16 +111,16 @@
       }, 50);
     }
 
-    return (name) => {
-      messages.push(`Achievement unlocked: ${name}`);
+    return (achievement) => {
+      messages.push(achievement);
       if (!showing) showNext();
     };
   }
 
-  function create({ ifid, achievements, hideLocked = true, platinum = true, toastFontSource }) {
+  function create({ ifid, achievements, hideLocked = true, platinum = true, platinumIcon, toastFontSource }) {
     const definitions = new Map();
     const defaultVisibility = hideLocked ? "hidden" : "named";
-    for (const { id, name, visibility = defaultVisibility } of achievements) {
+    for (const { id, name, icon, description, visibility = defaultVisibility } of achievements) {
       if (typeof id !== "string" || !id.trim() || typeof name !== "string" || !name.trim()) {
         throw new TypeError("Each achievement needs a non-empty id and name.");
       }
@@ -120,8 +130,7 @@
       if (visibility !== "named" && visibility !== "hidden") {
         throw new TypeError(`Achievement "${id}" needs visibility "named" or "hidden".`);
       }
-      const lockedName = visibility === "named" ? `${name} (locked)` : "Undiscovered achievement";
-      definitions.set(id, { name, lockedName });
+      definitions.set(id, { name, icon, description, visibility });
     }
 
     const hasPlatinum = platinum && definitions.size > 0;
@@ -131,7 +140,9 @@
     const requiredIds = hasPlatinum ? [...definitions.keys()] : [];
     if (hasPlatinum) definitions.set(platinumId, {
       name: "Platinum",
-      lockedName: "Platinum (unlock all other achievements)"
+      visibility: "named",
+      description: "Unlock all other achievements.",
+      icon: platinumIcon
     });
 
     const storage = createStorage(ifid?.trim().toUpperCase());
@@ -149,15 +160,27 @@
       list.className = "ta-achievements-list ta-journal-list";
       let unlockedCount = 0;
 
-      for (const [id, { name, lockedName }] of definitions) {
+      for (const [id, { name, icon, description, visibility }] of definitions) {
         const unlocked = isUnlocked(id);
         const item = document.createElement("li");
         item.dataset.unlocked = String(unlocked);
-        if (unlocked) {
-          unlockedCount++;
-          item.textContent = name;
+        if (unlocked) unlockedCount++;
+        if (unlocked || visibility === "named") {
+          const entry = document.createElement("span");
+          entry.className = "ta-achievement-entry";
+          if (icon) entry.append(createIcon(icon));
+          const label = document.createElement("span");
+          label.textContent = unlocked ? name : `${name} (locked)`;
+          if (description) {
+            const hint = document.createElement("span");
+            hint.className = "ta-achievement-description";
+            hint.textContent = description;
+            label.append(hint);
+          }
+          entry.append(label);
+          item.append(entry);
         } else {
-          item.textContent = lockedName;
+          item.textContent = "Hidden Achievement";
         }
         list.append(item);
       }
@@ -173,7 +196,7 @@
 
     function award(id) {
       storage.remember(id);
-      toast(definitions.get(id).name);
+      toast(definitions.get(id));
     }
 
     function awardPlatinum() {
