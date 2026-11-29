@@ -1,5 +1,5 @@
 /*
- * twine-achievements 0.1.0 | MIT License
+ * twine-achievements 0.2.0 | MIT License
  * Copyright (c) 2026 twine-achievements contributors
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -109,14 +109,19 @@
 
   function create({ ifid, achievements, hideLocked = true, platinum = true, toastFontSource }) {
     const definitions = new Map();
-    for (const { id, name } of achievements) {
+    const defaultVisibility = hideLocked ? "hidden" : "named";
+    for (const { id, name, visibility = defaultVisibility } of achievements) {
       if (typeof id !== "string" || !id.trim() || typeof name !== "string" || !name.trim()) {
         throw new TypeError("Each achievement needs a non-empty id and name.");
       }
       if (definitions.has(id)) {
         throw new Error(`Duplicate achievement id: ${id}`);
       }
-      definitions.set(id, name);
+      if (visibility !== "named" && visibility !== "hidden") {
+        throw new TypeError(`Achievement "${id}" needs visibility "named" or "hidden".`);
+      }
+      const lockedName = visibility === "named" ? `${name} (locked)` : "Undiscovered achievement";
+      definitions.set(id, { name, lockedName });
     }
 
     const hasPlatinum = platinum && definitions.size > 0;
@@ -124,7 +129,10 @@
       throw new Error('The id "platinum" is reserved for the automatic completion achievement.');
     }
     const requiredIds = hasPlatinum ? [...definitions.keys()] : [];
-    if (hasPlatinum) definitions.set(platinumId, "Platinum");
+    if (hasPlatinum) definitions.set(platinumId, {
+      name: "Platinum",
+      lockedName: "Platinum (unlock all other achievements)"
+    });
 
     const storage = createStorage(ifid?.trim().toUpperCase());
     const toast = createToast(toastFontSource);
@@ -141,17 +149,15 @@
       list.className = "ta-achievements-list ta-journal-list";
       let unlockedCount = 0;
 
-      for (const [id, name] of definitions) {
+      for (const [id, { name, lockedName }] of definitions) {
         const unlocked = isUnlocked(id);
         const item = document.createElement("li");
         item.dataset.unlocked = String(unlocked);
         if (unlocked) {
           unlockedCount++;
           item.textContent = name;
-        } else if (hasPlatinum && id === platinumId) {
-          item.textContent = "Platinum (unlock all other achievements)";
         } else {
-          item.textContent = hideLocked ? "Undiscovered achievement" : `${name} (locked)`;
+          item.textContent = lockedName;
         }
         list.append(item);
       }
@@ -167,7 +173,7 @@
 
     function award(id) {
       storage.remember(id);
-      toast(definitions.get(id));
+      toast(definitions.get(id).name);
     }
 
     function awardPlatinum() {

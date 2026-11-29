@@ -1,8 +1,8 @@
 # twine-achievements
 
-Nobody needs proof that they returned an imaginary butter dish. Plenty of us would take a detour to earn it anyway. Give your players a few wonderfully pointless things to collect and they’ll have a reason to open your story again, pick the other path, and see what they missed.
+Nobody needs proof that they returned an imaginary butter dish. Plenty of us would take a detour to earn it anyway. Open the list a week later and **Returned the butter dish** might be enough to bring back the whole scene.
 
-The **Achievements** list remembers what they’ve found every time they start again and keeps the other endings a surprise. You can reward a secret room or a small kindness along the way, too. Find everything and there’s even **Platinum**.
+This add-on gives your Twine story an **Achievements** list that remembers what players find across playthroughs. You choose which moments to mark. A reader who climbs the lighthouse tower can look back at **The Lantern Lit** long after they’ve gone back to try the path to the shore. For anyone who wants to find every last thing, there’s even **Platinum**.
 
 ## Try it in a story
 
@@ -48,6 +48,14 @@ To add more achievements, give each one its own line in the setup, with a comma 
 
 If you’d like to look at a finished story in Twine, use **Library → Import** to open the Lighthouse example. It already has the add-on, two endings, and an Achievements passage. [Importable Lighthouse example](examples/the-lighthouse.twee) · [Twine import instructions](https://twinery.org/reference/en/story-library/creating.html)
 
+## What’s worth an achievement?
+
+**Pick a moment worth naming.** In *A Short Hike*, **Hawk Peak** marks the climb to the summit. In *Outer Wilds*, **Gone In 60 Seconds** commemorates the decidedly shorter trip of someone who dies within a minute of waking up. Both names give the player a story to tell. Look through your passages for the favor someone could decline, the ill-advised choice you secretly hope they’ll try, or the place they’ve spent the whole story trying to reach. [A Short Hike achievements](https://steamcommunity.com/achievements/1055540) · [Outer Wilds achievements](https://steamcommunity.com/achievements/753640)
+
+**Read the name before and after the scene.** Imagine seeing **Dinner for Two** before you’ve earned it. You might look for someone to invite. After supper, the same words can remind you who pulled up a chair. ChoiceScript lets authors give a clue before an unlock and explain it afterward. Here, a named achievement can do both jobs with a few words. If the name gives away who’s coming to dinner, make that achievement hidden. [Achievements in ChoiceScript](https://www.choiceofgames.com/make-your-own-games/achievements-in-choicescript/)
+
+**Let the reader decide on a second trip.** In his study of Xbox 360 players, Mikael Jakobsson describes the lengths a list could lead him to. He found himself pausing a movie quiz to look up answers so he could keep a streak going. Think about what someone chasing your last achievement will actually spend their time doing. In *The Lighthouse*, both endings offer **Try another route**. The next interesting choice is one click away, and someone who liked their first ending can leave it there. [The Achievement Machine](https://www.gamestudies.org/1101/articles/jakobsson)
+
 ## Reference
 
 ### Harlowe version
@@ -56,9 +64,18 @@ The add-on is written for **Harlowe 3.3.3**. If that version is missing, copy th
 
 ### Options and styling
 
-The list keeps the order in which you define achievements. It shows undiscovered entries without their names by default. Platinum appears last and requires every achievement you’ve defined, including optional ones. Its message follows the final achievement’s message. Players who already have Platinum keep it if you add more achievements later.
+Set `visibility` on an achievement to choose what readers see before they earn it. Here’s the setup for the two lighthouse endings.
 
-Pass a second argument to `createForTwine` to show locked names with `{ hideLocked: false }` or to switch off Platinum with `{ platinum: false }`. The ID `platinum` is reserved while automatic Platinum is enabled.
+```js
+window.achievements = window.TwineAchievements.createForTwine([
+  { id: "lantern-lit", name: "The Lantern Lit", visibility: "named" },
+  { id: "first-light", name: "The First Light", visibility: "hidden" }
+]);
+```
+
+The list starts with **The Lantern Lit (locked)** and **Undiscovered achievement**. Reach the shore and the second entry becomes **The First Light**. Both kinds count toward completion. If you leave out `visibility`, the name stays hidden by default. Pass `{ hideLocked: false }` as the second argument to `createForTwine` to make unspecified entries named. Each explicit `visibility` takes precedence over that setting.
+
+The list keeps the order in which you define achievements. Platinum appears last and requires every achievement you’ve defined, including optional ones. Its message follows the final achievement’s message. Players who already have Platinum keep it if you add more achievements later. Use `{ platinum: false }` to switch it off. The ID `platinum` is reserved while automatic Platinum is enabled.
 
 Use Story Stylesheet to style `[data-achievements-list]`, `.ta-achievements-list`, or `.ta-achievements-list li[data-unlocked="false"]`. Set `--ta-toast-background` and `--ta-toast-color` to change the message colors. By default the message inherits the page font. Use `toastFontSource: document.querySelector("tw-story")` to match typography set on the Harlowe story itself.
 

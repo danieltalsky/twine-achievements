@@ -1,4 +1,4 @@
-/* twine-achievements 0.1.0 | MIT */
+/* twine-achievements 0.2.0 | MIT */
 :is([data-achievements-list], [data-achievement-journal])
   :is(.ta-achievements-count, .ta-journal-count) {
   margin-block: 0 0.4em;
