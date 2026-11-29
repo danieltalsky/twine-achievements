@@ -1,0 +1,33 @@
+/* twine-achievements 0.1.0 | MIT */
+[data-achievement-journal] .ta-journal-count {
+  margin-block: 0 0.4em;
+}
+
+[data-achievement-journal] .ta-journal-list {
+  margin-block: 0;
+  padding-inline-start: 1.4em;
+}
+
+.ta-toast {
+  position: fixed;
+  z-index: 1000;
+  inset-inline-end: max(1rem, env(safe-area-inset-right));
+  inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  max-inline-size: min(26rem, calc(100% - 2rem));
+  font-family: var(--ta-story-font-family, inherit);
+  font-size: var(--ta-story-font-size, inherit);
+  font-style: var(--ta-story-font-style, inherit);
+  font-weight: var(--ta-story-font-weight, inherit);
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.ta-toast > span {
+  display: block;
+  padding: 0.55em 0.8em;
+  border: 1px solid currentColor;
+  border-radius: 0.35em;
+  background: var(--ta-toast-background, #222);
+  color: var(--ta-toast-color, #fff);
+  overflow-wrap: anywhere;
+}
