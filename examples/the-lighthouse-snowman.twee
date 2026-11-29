@@ -493,6 +493,8 @@ You guide the last boat in with a hand lantern. By the time it docks, the sky is
 
 <div data-achievements-list=""></div>
 
+<button type="button" onclick="if (window.confirm('Clear all achievements for this edition of The Lighthouse?')) window.achievements.resetAchievements()">Reset achievements</button>
+
 - [[Try another route->Start]]
 
 <button type="button" onclick="window.location.reload()">Restart story</button>
