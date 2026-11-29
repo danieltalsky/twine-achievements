@@ -296,6 +296,18 @@ window.achievements = window.TwineAchievements.createForTwine([
 
 $(window).on("sm.passage.shown", () => window.achievements.renderAchievements());
 
+$(document).on("click", ".lighthouse-journal button", function () {
+  const dialog = document.createElement("dialog");
+  dialog.className = "lighthouse-journal-dialog";
+  dialog.setAttribute("aria-label", "Achievements");
+  dialog.innerHTML = `<form method="dialog"><button autofocus>Back to story</button></form>
+    ${window.story.render("Achievements")}`;
+  this.closest("tw-passage").append(dialog);
+  window.achievements.renderAchievements(dialog);
+  dialog.addEventListener("close", () => dialog.remove(), { once: true });
+  dialog.showModal();
+});
+
 :: Story Stylesheet [stylesheet]
 tw-story {
   display: block;
@@ -309,7 +321,8 @@ tw-story {
   border-block-start: 1px solid #d6cdba;
 }
 
-.lighthouse-journal a {
+.lighthouse-journal button,
+.lighthouse-journal-dialog button {
   display: inline-block;
   padding: 0.25rem 0.8rem;
   border: 1px solid #c9bc9c;
@@ -318,12 +331,34 @@ tw-story {
   color: #514630;
   font-size: 1rem;
   line-height: 1.5;
-  text-decoration: none;
+  cursor: pointer;
 }
 
-.lighthouse-journal a:is(:hover, :focus-visible) {
+.lighthouse-journal button:is(:hover, :focus-visible),
+.lighthouse-journal-dialog button:is(:hover, :focus-visible) {
   background: #ede6d6;
   text-decoration: underline;
+}
+
+.lighthouse-journal-dialog {
+  box-sizing: border-box;
+  width: min(34rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 1.25rem;
+  border: 1px solid #c9bc9c;
+  border-radius: 0.75rem;
+}
+
+.lighthouse-journal-dialog form {
+  text-align: end;
+}
+
+.lighthouse-journal-dialog h2 {
+  margin-block-start: 0;
+}
+
+.lighthouse-journal-dialog::backdrop {
+  background: rgb(35 30 23 / 45%);
 }
 
 /* twine-achievements 0.6.0 | MIT */
@@ -435,7 +470,7 @@ A storm has put out the lighthouse lamp. The tide is still coming in.
 - [[Climb the tower->Tower]]
 - [[Walk down to the shore->Shore]]
 
-<nav class="lighthouse-journal" aria-label="Story journal">[[Achievements]]</nav>
+<nav class="lighthouse-journal" aria-label="Story journal"><button type="button" aria-haspopup="dialog">Achievements</button></nav>
 
 :: Tower {"position":"150,250","size":"100,100"}
 <% window.achievements.unlock("lantern-lit"); %>
@@ -443,7 +478,7 @@ You coax the lamp back to life. A fishing boat answers with a flash from the bay
 
 - [[Try another route->Start]]
 
-<nav class="lighthouse-journal" aria-label="Story journal">[[Achievements]]</nav>
+<nav class="lighthouse-journal" aria-label="Story journal"><button type="button" aria-haspopup="dialog">Achievements</button></nav>
 
 :: Shore {"position":"300,250","size":"100,100"}
 <% window.achievements.unlock("first-light"); %>
@@ -451,7 +486,7 @@ You guide the last boat in with a hand lantern. By the time it docks, the sky is
 
 - [[Try another route->Start]]
 
-<nav class="lighthouse-journal" aria-label="Story journal">[[Achievements]]</nav>
+<nav class="lighthouse-journal" aria-label="Story journal"><button type="button" aria-haspopup="dialog">Achievements</button></nav>
 
 :: Achievements {"position":"450,250","size":"100,100"}
 ## Achievements
@@ -459,4 +494,5 @@ You guide the last boat in with a hand lantern. By the time it docks, the sky is
 <div data-achievements-list=""></div>
 
 - [[Try another route->Start]]
+
 <button type="button" onclick="window.location.reload()">Restart story</button>
