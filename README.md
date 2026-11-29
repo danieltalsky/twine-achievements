@@ -1,13 +1,15 @@
 # twine-achievements
 
-Nobody needs proof that they returned an imaginary butter dish. Plenty of us would take a detour to earn it anyway. Open the list a week later and **Returned the butter dish** might be enough to bring back the whole scene.
+*Pop-up achievements for Twine games*
 
-This add-on gives your Twine story an **Achievements** list that remembers what players find across playthroughs. You choose which moments to mark. A reader who climbs the lighthouse tower can look back at **The Lantern Lit** long after they’ve gone back to try the path to the shore. For anyone who wants to find every last thing, there’s even **Platinum**.
+You wrote a whole ending for the one player who would follow a suspicious goose. Give that player **Goose Accomplice**. They’ve earned it.
+
+Drop two files into your Harlowe story and start naming achievements. Put a few on the list for players to chase. Keep the goose a surprise. Unlocks carry over when players start again, so yes, they can go for **Platinum**.
 
 ## Try it in a story
 
 - **The Lighthouse** is about as small as a game with achievements gets. Make one choice, reach one of two endings, and open **Achievements**. Then try the other route and see the list fill in. [Play The Lighthouse](https://danieltalsky.github.io/twine-achievements/the-lighthouse/)
-- **Impasto Pasta** is a longer, illustrated adventure about a stroll that gets very strange before dinner. There are nine endings to find. See if you can make it to every supper, and keep an eye out for that butter dish. [Play Impasto Pasta](https://danieltalsky.github.io/twine-achievements/impasto-pasta/)
+- **Impasto Pasta** is a longer, illustrated adventure about a stroll that gets very strange before dinner. Each of its nine endings serves a different supper. How many can you find? [Play Impasto Pasta](https://danieltalsky.github.io/twine-achievements/impasto-pasta/)
 
 ## Give your story its first achievement
 
