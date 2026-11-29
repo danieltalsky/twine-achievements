@@ -24,7 +24,8 @@
   "use strict";
 
   const document = window.document;
-  const journalSelector = "[data-achievement-journal]";
+  // Keep placeholders and styles from the first release working.
+  const listSelector = "[data-achievements-list], [data-achievement-journal]";
   const platinumId = "platinum";
 
   function createStorage(ifid) {
@@ -132,12 +133,12 @@
       return definitions.has(id) && storage.has(id);
     }
 
-    function renderJournals(root = document) {
-      const targets = root.querySelectorAll(journalSelector);
+    function renderAchievements(root = document) {
+      const targets = root.querySelectorAll(listSelector);
       if (targets.length === 0) return;
 
       const list = document.createElement("ul");
-      list.className = "ta-journal-list";
+      list.className = "ta-achievements-list ta-journal-list";
       let unlockedCount = 0;
 
       for (const [id, name] of definitions) {
@@ -156,7 +157,7 @@
       }
 
       const count = document.createElement("p");
-      count.className = "ta-journal-count";
+      count.className = "ta-achievements-count ta-journal-count";
       count.textContent = `${unlockedCount} of ${definitions.size} achievements unlocked`;
 
       for (const target of targets) {
@@ -181,12 +182,17 @@
 
       award(id);
       awardPlatinum();
-      renderJournals();
+      renderAchievements();
       return true;
     }
 
     awardPlatinum();
-    return Object.freeze({ unlock, isUnlocked, renderJournals });
+    return Object.freeze({
+      unlock,
+      isUnlocked,
+      renderAchievements,
+      renderJournals: renderAchievements
+    });
   }
 
   function createForTwine(achievements, options = {}) {

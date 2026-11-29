@@ -304,8 +304,8 @@ tw-sidebar tw-icon[data-label="Reset"]::after {
   text-decoration: underline;
 }
 
-tw-sidebar .journal-button,
-.supper-journal button {
+tw-sidebar .achievements-button,
+.achievements-dialog button {
   min-height: 44px;
   padding: 0 .65em;
   border: 1px solid #89674a;
@@ -317,19 +317,19 @@ tw-sidebar .journal-button,
   cursor: pointer;
 }
 
-tw-sidebar .journal-button:hover,
-.supper-journal button:hover {
+tw-sidebar .achievements-button:hover,
+.achievements-dialog button:hover {
   background: #503329;
   color: #fff0d1;
 }
 
-tw-sidebar .journal-button:focus-visible,
-.supper-journal button:focus-visible {
+tw-sidebar .achievements-button:focus-visible,
+.achievements-dialog button:focus-visible {
   outline: 2px solid #ffdc93;
   outline-offset: 3px;
 }
 
-.supper-journal {
+.achievements-dialog {
   position: fixed;
   inset: 0;
   box-sizing: border-box;
@@ -345,11 +345,11 @@ tw-sidebar .journal-button:focus-visible,
   color: var(--ink);
 }
 
-.supper-journal::backdrop {
+.achievements-dialog::backdrop {
   background: rgb(20 16 14 / 72%);
 }
 
-.supper-journal .journal-heading {
+.achievements-dialog .achievements-heading {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -358,13 +358,13 @@ tw-sidebar .journal-button:focus-visible,
   margin-block-end: .7em;
 }
 
-.supper-journal h1 {
+.achievements-dialog h1 {
   margin: 0;
   font-size: clamp(1.5rem, 5vw, 2rem);
   line-height: 1.15;
 }
 
-.supper-journal .ta-journal-list [data-unlocked="false"] {
+.achievements-dialog .ta-achievements-list [data-unlocked="false"] {
   color: #dec5ab;
 }
 
@@ -461,7 +461,8 @@ tw-sidebar .journal-button:focus-visible,
   }
 
   tw-sidebar {
-    left: calc(100% - var(--gap) - var(--reading-width));
+    right: var(--gap);
+    left: auto;
   }
 }
 
@@ -476,11 +477,13 @@ tw-sidebar .journal-button:focus-visible,
 }
 
 /* twine-achievements 0.1.0 | MIT */
-[data-achievement-journal] .ta-journal-count {
+:is([data-achievements-list], [data-achievement-journal])
+  :is(.ta-achievements-count, .ta-journal-count) {
   margin-block: 0 0.4em;
 }
 
-[data-achievement-journal] .ta-journal-list {
+:is([data-achievements-list], [data-achievement-journal])
+  :is(.ta-achievements-list, .ta-journal-list) {
   margin-block: 0;
   padding-inline-start: 1.4em;
 }
@@ -533,7 +536,8 @@ tw-sidebar .journal-button:focus-visible,
   "use strict";
 
   const document = window.document;
-  const journalSelector = "[data-achievement-journal]";
+  // Keep placeholders and styles from the first release working.
+  const listSelector = "[data-achievements-list], [data-achievement-journal]";
   const platinumId = "platinum";
 
   function createStorage(ifid) {
@@ -641,12 +645,12 @@ tw-sidebar .journal-button:focus-visible,
       return definitions.has(id) && storage.has(id);
     }
 
-    function renderJournals(root = document) {
-      const targets = root.querySelectorAll(journalSelector);
+    function renderAchievements(root = document) {
+      const targets = root.querySelectorAll(listSelector);
       if (targets.length === 0) return;
 
       const list = document.createElement("ul");
-      list.className = "ta-journal-list";
+      list.className = "ta-achievements-list ta-journal-list";
       let unlockedCount = 0;
 
       for (const [id, name] of definitions) {
@@ -665,7 +669,7 @@ tw-sidebar .journal-button:focus-visible,
       }
 
       const count = document.createElement("p");
-      count.className = "ta-journal-count";
+      count.className = "ta-achievements-count ta-journal-count";
       count.textContent = `${unlockedCount} of ${definitions.size} achievements unlocked`;
 
       for (const target of targets) {
@@ -690,12 +694,17 @@ tw-sidebar .journal-button:focus-visible,
 
       award(id);
       awardPlatinum();
-      renderJournals();
+      renderAchievements();
       return true;
     }
 
     awardPlatinum();
-    return Object.freeze({ unlock, isUnlocked, renderJournals });
+    return Object.freeze({
+      unlock,
+      isUnlocked,
+      renderAchievements,
+      renderJournals: renderAchievements
+    });
   }
 
   function createForTwine(achievements, options = {}) {
@@ -719,15 +728,15 @@ window.achievements = window.TwineAchievements.createForTwine([
 ], { toastFontSource: document.querySelector("tw-story") });
 
 document.addEventListener("click", (event) => {
-  const button = event.target.closest(".journal-button");
+  const button = event.target.closest(".achievements-button");
   if (!button) return;
 
-  const journal = button.closest("tw-passage").querySelector(".supper-journal");
-  window.achievements.renderJournals(journal);
-  journal.showModal();
+  const dialog = button.closest("tw-passage").querySelector(".achievements-dialog");
+  window.achievements.renderAchievements(dialog);
+  dialog.showModal();
 });</script><tw-passagedata pid="1" name="Title Card" tags="" position="1125,200" size="100,100">&lt;div class=&quot;scene-layout title-layout&quot;&gt;&lt;img class=&quot;scene-art&quot; src=&quot;img/impasto-pasta-title-v2.jpg&quot; alt=&quot;Impasto Pasta. It was nearly dinnertime. A strand of spaghetti curls through the title and trails into an open manhole.&quot;&gt;
-&lt;nav class=&quot;scene-reading&quot; aria-label=&quot;Start the story&quot;&gt;[[Go for a little stroll|The Portal To Another World]]&lt;/nav&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="2" name="Story Controls" tags="footer" position="1650,25" size="100,100">(prepend: ?Sidebar)[(icon-restart: &quot;Reset&quot;)&lt;button type=&quot;button&quot; class=&quot;journal-button&quot; aria-haspopup=&quot;dialog&quot;&gt;Journal&lt;/button&gt;]
-&lt;dialog class=&quot;supper-journal&quot; aria-labelledby=&quot;supper-journal-title&quot;&gt;&lt;div class=&quot;journal-heading&quot;&gt;&lt;h1 id=&quot;supper-journal-title&quot;&gt;Supper journal&lt;/h1&gt;&lt;form method=&quot;dialog&quot;&gt;&lt;button type=&quot;submit&quot; autofocus&gt;Close&lt;/button&gt;&lt;/form&gt;&lt;/div&gt;&lt;div data-achievement-journal&gt;&lt;/div&gt;&lt;/dialog&gt;</tw-passagedata><tw-passagedata pid="3" name="Magical World Entryway" tags="" position="1150,625" size="100,100">&lt;div class=&quot;scene-layout&quot;&gt;&lt;img class=&quot;scene-art&quot; src=&quot;img/magical-arrival.jpg&quot; alt=&quot;Red flowers and wheat seen from near the ground.&quot;&gt;
+&lt;nav class=&quot;scene-reading&quot; aria-label=&quot;Start the story&quot;&gt;[[Go for a little stroll|The Portal To Another World]]&lt;/nav&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="2" name="Story Controls" tags="footer" position="1650,25" size="100,100">(prepend: ?Sidebar)[(icon-restart: &quot;Reset&quot;)&lt;button type=&quot;button&quot; class=&quot;achievements-button&quot; aria-haspopup=&quot;dialog&quot;&gt;Achievements&lt;/button&gt;]
+&lt;dialog class=&quot;achievements-dialog&quot; aria-labelledby=&quot;achievements-title&quot;&gt;&lt;div class=&quot;achievements-heading&quot;&gt;&lt;h1 id=&quot;achievements-title&quot;&gt;Achievements&lt;/h1&gt;&lt;form method=&quot;dialog&quot;&gt;&lt;button type=&quot;submit&quot; autofocus&gt;Close&lt;/button&gt;&lt;/form&gt;&lt;/div&gt;&lt;div data-achievements-list&gt;&lt;/div&gt;&lt;/dialog&gt;</tw-passagedata><tw-passagedata pid="3" name="Magical World Entryway" tags="" position="1150,625" size="100,100">&lt;div class=&quot;scene-layout&quot;&gt;&lt;img class=&quot;scene-art&quot; src=&quot;img/magical-arrival.jpg&quot; alt=&quot;Red flowers and wheat seen from near the ground.&quot;&gt;
 &lt;section class=&quot;scene-reading&quot; aria-label=&quot;Passage text&quot; tabindex=&quot;0&quot;&gt;The wind&#39;s been knocked right out of your chest and can you really be so surprised?  It could have been &lt;strong&gt;so&lt;/strong&gt; much worse.  You&#39;re laid out on the ground somewhere and it doesn&#39;t look like anywhere within walking distance of your house.  Even the smell is quite different.  A gentle zephyr brushes your face and bends stalks of wheat and little red flowers.  The flowers are like nothing you&#39;ve ever seen, papery like peonies but dense little bundles like roses.
 
 Once you&#39;ve caught your breath, you could try to [[stand up|Magical World Expanse]].&lt;/section&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="4" name="Home" tags="" position="1300,425" size="100,100">&lt;div class=&quot;scene-layout&quot;&gt;&lt;img class=&quot;scene-art&quot; src=&quot;img/the-cottage.jpg&quot; alt=&quot;A cottage along a cobblestone lane.&quot;&gt;
