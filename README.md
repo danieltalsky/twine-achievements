@@ -2,18 +2,35 @@
 
 ![Achievement unlocked! You've added achievements to your Twine game.](docs/achievement-toast.svg)
 
-You wrote a whole ending for the one player who would follow a suspicious goose. Give that player **Goose Accomplice**. They’ve earned it.
+Console games have achievements. Why can’t your Twine game?
 
-In **Harlowe 3.3.3** and **Snowman 2.1.1**, you can give players a toast when they reach an ending, show them what they’ve earned, and keep a few surprises hidden for their next playthrough.
+Reward your players for finding all nine endings to your story. Or for pressing the big red button twenty times, just to see if anything happens.
 
-## Try it in a story
+Add a little JavaScript and CSS to your Harlowe or Snowman story and choose when each achievement pops up. When someone earns the last one, they get **Platinum**. Yes, someone can platinum your Twine game.
 
-- **The Lighthouse** · Make one choice, check the Achievements list, then try the other ending. [Play in Harlowe](https://danieltalsky.github.io/twine-achievements/the-lighthouse/) · [Play in Snowman](https://danieltalsky.github.io/twine-achievements/the-lighthouse-snowman/)
-- **Impasto Pasta** · Take an illustrated stroll that gets strange before dinner. Each of its nine endings serves a different supper. [Play in Harlowe](https://danieltalsky.github.io/twine-achievements/impasto-pasta/) · [Play in Snowman](https://danieltalsky.github.io/twine-achievements/impasto-pasta-snowman/)
+## See it in action
+
+### The Lighthouse
+
+One choice, two endings, about thirty seconds to Platinum. Pick a route, watch your first achievement pop up, then try the other route to complete the set. This is what achievements look like with the default styling.
+
+- [Play in Harlowe](https://danieltalsky.github.io/twine-achievements/the-lighthouse/)
+- [Play in Snowman](https://danieltalsky.github.io/twine-achievements/the-lighthouse-snowman/)
 
 To see how The Lighthouse works in Twine, download the `.twee` file for your format and open it with **Library → Import**. [Harlowe source](examples/the-lighthouse.twee) · [Snowman source](examples/the-lighthouse-snowman.twee) · [Twine import guide](https://twinery.org/reference/en/story-library/creating.html)
 
-## Add your first achievement
+### Impasto Pasta
+
+Step inside a series of paintings and see what’s for dinner. Each of the nine endings serves a different Italian pasta dish, complete with an illustrated icon for your achievement list. Can you collect the whole menu?
+
+- [Play in Harlowe](https://danieltalsky.github.io/twine-achievements/impasto-pasta/)
+- [Play in Snowman](https://danieltalsky.github.io/twine-achievements/impasto-pasta-snowman/)
+
+<a id="add-your-first-achievement"></a>
+
+## How do I put achievements in my game?
+
+These instructions cover **Harlowe 3.3.3** and **Snowman 2.1.1**.
 
 ### Install the two files and name the achievement
 
