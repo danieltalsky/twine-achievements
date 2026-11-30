@@ -55,7 +55,7 @@
   background: rgb(35 30 23 / 45%);
 }
 
-/* twine-achievements 0.6.0 | MIT */
+/* twine-achievements 0.7.0 | MIT */
 :is([data-achievements-list], [data-achievement-journal])
   :is(.ta-achievements-count, .ta-journal-count) {
   margin-block: 0 0.4em;
@@ -126,6 +126,16 @@
   opacity: 0.62;
 }
 
+.ta-achievement-placeholder {
+  display: none;
+}
+
+[data-achievements-list="toasts"] .ta-achievement-placeholder {
+  display: inline-grid;
+  place-items: center;
+  line-height: 1;
+}
+
 .ta-achievement-description {
   display: block;
   font-size: 0.85em;
@@ -157,7 +167,7 @@
   from { transform: translateY(calc(100% + max(1rem, env(safe-area-inset-bottom)))); }
   to { transform: translateY(0); }
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">/*
- * twine-achievements 0.6.0 | MIT License
+ * twine-achievements 0.7.0 | MIT License
  * Copyright (c) 2026 twine-achievements contributors
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -304,7 +314,10 @@
   function create({ ifid, achievements, hideLocked = true, platinum = true, platinumIcon, toastFontSource }) {
     const definitions = new Map();
     const defaultVisibility = hideLocked ? "hidden" : "named";
-    for (const { id, name, icon, description, visibility = defaultVisibility } of achievements) {
+    for (const {
+      id, name, icon, description,
+      visibility = defaultVisibility, descriptionVisibility = "always"
+    } of achievements) {
       if (typeof id !== "string" || !id.trim() || typeof name !== "string" || !name.trim()) {
         throw new TypeError("Each achievement needs a non-empty id and name.");
       }
@@ -314,7 +327,10 @@
       if (visibility !== "named" && visibility !== "hidden") {
         throw new TypeError(`Achievement "${id}" needs visibility "named" or "hidden".`);
       }
-      definitions.set(id, { id, name, icon, description, visibility });
+      if (descriptionVisibility !== "always" && descriptionVisibility !== "unlocked") {
+        throw new TypeError(`Achievement "${id}" needs descriptionVisibility "always" or "unlocked".`);
+      }
+      definitions.set(id, { id, name, icon, description, visibility, descriptionVisibility });
     }
 
     const hasPlatinum = platinum && definitions.size > 0;
@@ -345,7 +361,7 @@
       list.className = "ta-achievements-list ta-journal-list";
       let unlockedCount = 0;
 
-      for (const [id, { name, icon, description, visibility }] of definitions) {
+      for (const [id, { name, icon, description, visibility, descriptionVisibility }] of definitions) {
         const unlocked = isUnlocked(id);
         const item = document.createElement("li");
         item.dataset.unlocked = String(unlocked);
@@ -357,7 +373,7 @@
           if (icon) entry.append(createIcon(icon));
           const label = document.createElement("span");
           label.textContent = unlocked ? name : `${name} (locked)`;
-          if (description) {
+          if (description && (unlocked || descriptionVisibility !== "unlocked")) {
             const hint = document.createElement("span");
             hint.className = "ta-achievement-description";
             hint.textContent = description;
@@ -366,7 +382,14 @@
           entry.append(label);
           item.append(entry);
         } else {
-          item.textContent = "Hidden Achievement";
+          const entry = document.createElement("span");
+          entry.className = "ta-achievement-entry";
+          const placeholder = document.createElement("span");
+          placeholder.className = "ta-achievement-icon ta-achievement-placeholder";
+          placeholder.setAttribute("aria-hidden", "true");
+          placeholder.textContent = "?";
+          entry.append(placeholder, "Hidden Achievement");
+          item.append(entry);
         }
         list.append(item);
       }
@@ -441,7 +464,13 @@
 })(window);
 
 window.achievements = window.TwineAchievements.createForTwine([
-  { id: "lantern-lit", name: "The Lantern Lit", visibility: "named" },
+  {
+    id: "lantern-lit",
+    name: "The Lantern Lit",
+    visibility: "named",
+    description: "Keep the lighthouse lantern burning through the storm.",
+    descriptionVisibility: "unlocked"
+  },
   { id: "first-light", name: "The First Light", visibility: "hidden" }
 ], { toastFontSource: document.querySelector("tw-story") });</script><tw-passagedata pid="1" name="Start" tags="" position="300,100" size="100,100">A storm has put out the lighthouse lamp. The tide is still coming in.
 

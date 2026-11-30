@@ -1,4 +1,4 @@
-/* twine-achievements 0.6.0 | MIT */
+/* twine-achievements 0.7.0 | MIT */
 :is([data-achievements-list], [data-achievement-journal])
   :is(.ta-achievements-count, .ta-journal-count) {
   margin-block: 0 0.4em;
@@ -67,6 +67,16 @@
 .ta-achievements-list [data-unlocked="false"] .ta-achievement-icon {
   filter: grayscale(1);
   opacity: 0.62;
+}
+
+.ta-achievement-placeholder {
+  display: none;
+}
+
+[data-achievements-list="toasts"] .ta-achievement-placeholder {
+  display: inline-grid;
+  place-items: center;
+  line-height: 1;
 }
 
 .ta-achievement-description {

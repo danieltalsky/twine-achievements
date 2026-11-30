@@ -121,7 +121,13 @@ Add one entry per achievement to the array you already created in **Story → Ja
 
 ```js
 window.achievements = window.TwineAchievements.createForTwine([
-  { id: "lantern-lit", name: "The Lantern Lit", visibility: "named" },
+  {
+    id: "lantern-lit",
+    name: "The Lantern Lit",
+    visibility: "named",
+    description: "Keep the lighthouse lantern burning through the storm.",
+    descriptionVisibility: "unlocked"
+  },
   { id: "first-light", name: "The First Light", visibility: "hidden" }
 ]);
 ```
@@ -130,7 +136,9 @@ Give each achievement a unique `id`. In the shore ending, use the unlock line fo
 
 ### Decide what players can see
 
-The list follows definition order. A named entry shows its name followed by **(locked)** and its optional description. A hidden entry reads **Hidden Achievement** until the player earns it and reveals its name, description, and icon.
+The list follows definition order. A named entry shows its name followed by **(locked)** and its optional description. A hidden entry reads **Hidden Achievement** until the player earns it and reveals its name, description, and icon. In the toast-style list, a hidden entry gets a neutral question-mark icon so it takes up the same space as an illustrated entry, without giving anything away.
+
+To show the name as a clue but keep the unlock condition a secret, use `visibility: "named"` and `descriptionVisibility: "unlocked"`, as in the lantern example above. Omit `descriptionVisibility` (or use `"always"`) to keep showing the description on named entries before unlock. Fully hidden entries never reveal the description early.
 
 Entries default to hidden. To show names by default, pass `{ hideLocked: false }` as the second argument to `createForTwine`. An explicit `visibility` on an entry always wins.
 

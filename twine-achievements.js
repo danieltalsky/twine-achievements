@@ -1,5 +1,5 @@
 /*
- * twine-achievements 0.6.0 | MIT License
+ * twine-achievements 0.7.0 | MIT License
  * Copyright (c) 2026 twine-achievements contributors
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -146,7 +146,10 @@
   function create({ ifid, achievements, hideLocked = true, platinum = true, platinumIcon, toastFontSource }) {
     const definitions = new Map();
     const defaultVisibility = hideLocked ? "hidden" : "named";
-    for (const { id, name, icon, description, visibility = defaultVisibility } of achievements) {
+    for (const {
+      id, name, icon, description,
+      visibility = defaultVisibility, descriptionVisibility = "always"
+    } of achievements) {
       if (typeof id !== "string" || !id.trim() || typeof name !== "string" || !name.trim()) {
         throw new TypeError("Each achievement needs a non-empty id and name.");
       }
@@ -156,7 +159,10 @@
       if (visibility !== "named" && visibility !== "hidden") {
         throw new TypeError(`Achievement "${id}" needs visibility "named" or "hidden".`);
       }
-      definitions.set(id, { id, name, icon, description, visibility });
+      if (descriptionVisibility !== "always" && descriptionVisibility !== "unlocked") {
+        throw new TypeError(`Achievement "${id}" needs descriptionVisibility "always" or "unlocked".`);
+      }
+      definitions.set(id, { id, name, icon, description, visibility, descriptionVisibility });
     }
 
     const hasPlatinum = platinum && definitions.size > 0;
@@ -187,7 +193,7 @@
       list.className = "ta-achievements-list ta-journal-list";
       let unlockedCount = 0;
 
-      for (const [id, { name, icon, description, visibility }] of definitions) {
+      for (const [id, { name, icon, description, visibility, descriptionVisibility }] of definitions) {
         const unlocked = isUnlocked(id);
         const item = document.createElement("li");
         item.dataset.unlocked = String(unlocked);
@@ -199,7 +205,7 @@
           if (icon) entry.append(createIcon(icon));
           const label = document.createElement("span");
           label.textContent = unlocked ? name : `${name} (locked)`;
-          if (description) {
+          if (description && (unlocked || descriptionVisibility !== "unlocked")) {
             const hint = document.createElement("span");
             hint.className = "ta-achievement-description";
             hint.textContent = description;
@@ -208,7 +214,14 @@
           entry.append(label);
           item.append(entry);
         } else {
-          item.textContent = "Hidden Achievement";
+          const entry = document.createElement("span");
+          entry.className = "ta-achievement-entry";
+          const placeholder = document.createElement("span");
+          placeholder.className = "ta-achievement-icon ta-achievement-placeholder";
+          placeholder.setAttribute("aria-hidden", "true");
+          placeholder.textContent = "?";
+          entry.append(placeholder, "Hidden Achievement");
+          item.append(entry);
         }
         list.append(item);
       }
