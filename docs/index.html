@@ -9,10 +9,31 @@
   <main>
     <h1>twine-achievements</h1>
     <ul>
-      <li>The Lighthouse — one choice, two endings, and an Achievements list. Play in <a href="the-lighthouse/index.html">Harlowe</a> or <a href="the-lighthouse-snowman/index.html">Snowman</a>.</li>
-      <li>Impasto Pasta — a longer illustrated adventure with nine endings to find. Play in <a href="impasto-pasta/index.html">Harlowe</a> or <a href="impasto-pasta-snowman/index.html">Snowman</a>.</li>
+      <li>The Lighthouse — one choice, two endings, and an Achievements list. Play in <a href="the-lighthouse/index.html">Harlowe</a>, <a href="the-lighthouse-sugarcube/index.html">SugarCube</a>, or <a href="the-lighthouse-snowman/index.html">Snowman</a>.</li>
+      <li>Impasto Pasta — a longer illustrated adventure with nine endings to find. Play in <a href="impasto-pasta/index.html">Harlowe</a>, <a href="impasto-pasta-sugarcube/index.html">SugarCube</a>, or <a href="impasto-pasta-snowman/index.html">Snowman</a>.</li>
     </ul>
     <p><a href="https://github.com/danieltalsky/twine-achievements#add-your-first-achievement">Add achievements to your own story</a></p>
+    <section id="sugarcube-instructions">
+      <h2>Add your first SugarCube achievement</h2>
+      <ol>
+        <li>In Twine, select SugarCube 2.37.3 under <strong>Story → Details</strong>. Copy the <a href="https://raw.githubusercontent.com/danieltalsky/twine-achievements/main/twine-achievements.js">JavaScript</a> into <strong>Story → JavaScript</strong> and the <a href="https://raw.githubusercontent.com/danieltalsky/twine-achievements/main/twine-achievements.css">CSS</a> into <strong>Story → Stylesheet</strong>.</li>
+        <li>At the bottom of <strong>Story → JavaScript</strong>, define the achievement and refresh its list whenever SugarCube displays a passage.
+          <pre><code>window.achievements = window.TwineAchievements.createForTwine([
+  { id: "lantern-lit", name: "The Lantern Lit", visibility: "named" }
+]);
+$(document).on(":passagedisplay", () =&gt; window.achievements.renderAchievements());</code></pre>
+        </li>
+        <li>In the passage where the player earns the achievement, award it and link to the list.
+          <pre><code>&lt;&lt;run window.achievements.unlock("lantern-lit")&gt;&gt;
+[[Achievements]]</code></pre>
+        </li>
+        <li>Create a passage named <code>Achievements</code> and paste in the list.
+          <pre><code>&lt;h2&gt;Achievements&lt;/h2&gt;
+&lt;div data-achievements-list&gt;&lt;/div&gt;</code></pre>
+        </li>
+      </ol>
+      <p>Choose <strong>Build → Play</strong> and visit the award passage. Follow <strong>Achievements</strong> to see The Lantern Lit and Platinum, the award for completing the set.</p>
+    </section>
   </main>
 </body>
 </html>

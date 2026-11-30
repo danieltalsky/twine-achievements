@@ -1,0 +1,1298 @@
+:: StoryTitle
+Impasto Pasta (SugarCube)
+
+
+:: StoryData
+{
+	"ifid": "265CF3C0-BD4E-4A49-AD37-12D5505C3703",
+	"format": "SugarCube",
+	"format-version": "2.37.3",
+	"start": "Title Card",
+	"zoom": 1
+}
+
+
+:: Story Stylesheet [stylesheet]
+/* Alegreya and the original Harlowe stylesheet came from Daniel Talsky's
+   Twine CSS template: https://github.com/danieltalsky/twine-css-template */
+@import url('https://fonts.googleapis.com/css2?family=Alegreya:wght@400;600;700&display=swap');
+
+body {
+  font-family: Alegreya, Georgia, serif;
+  margin: 0;
+  overflow: hidden;
+  background: #14100e;
+  --ta-toast-background: #241a16;
+  --ta-toast-color: #f5ead7;
+}
+
+#story {
+  --ink: #f5ead7;
+  --panel: #241a16;
+  --line: #5e4637;
+  --choice: #ffe2a8;
+  --rollover-time: 90ms;
+  --gap: clamp(12px, 1.7vw, 28px);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 29% 45%, #34241b 0%, #14100e 72%);
+  color: var(--ink);
+  font: 1.18rem/1.47 Alegreya, Georgia, serif;
+}
+
+#passages {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.passage {
+  line-height: inherit;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.passage:not(:has(.scene-layout)) {
+  box-sizing: border-box;
+  overflow: auto;
+  padding: var(--gap);
+}
+
+.scene-layout {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.scene-layout > br {
+  display: none;
+}
+
+.scene-art {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 7 / 4;
+  max-height: 45vh;
+  max-height: 45dvh;
+  object-fit: contain;
+  align-self: center;
+}
+
+.pending-art {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: min(100%, 78.75vh);
+  width: min(100%, 78.75dvh);
+  container-type: inline-size;
+  overflow: hidden;
+  background: #101523 url("../impasto-pasta/img/to-be-painted-later.jpg") center / contain no-repeat;
+  color: #fff0cc;
+  text-align: center;
+}
+
+.pending-art strong {
+  display: block;
+  font-size: clamp(1rem, 6cqi, 3.6rem);
+  line-height: .94;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+  text-shadow: 0 2px #40302a;
+}
+
+.pending-art small {
+  display: block;
+  max-width: 30ch;
+  margin: .68em auto 0;
+  font-size: clamp(.8rem, 2.65cqi, 1.2rem);
+  font-style: italic;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.scene-reading {
+  box-sizing: border-box;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #9a7560 var(--panel);
+  scrollbar-gutter: stable;
+  padding: clamp(16px, 2.15vw, 34px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-width: 1px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.scene-reading > :last-child {
+  margin-bottom: 0;
+}
+
+.scene-layout:not(:has(> .scene-art)) > .scene-reading {
+  grid-row: 1 / -1;
+}
+
+.scene-reading h1 {
+  margin: 0 0 .6em;
+  font-size: clamp(1.65rem, 3.5vw, 2.4rem);
+  line-height: 1.03;
+}
+
+.plate-number {
+  margin: 0 0 .5rem;
+  color: var(--choice);
+  font-size: .95rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .065em;
+}
+
+.scene-reading h3 {
+  margin: 1.05em 0 .45em;
+  font-size: 1.18em;
+  line-height: 1.15;
+}
+
+.scene-layout.title-layout {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: .75rem;
+  padding: 0 var(--gap);
+}
+
+.title-layout .scene-art {
+  width: auto;
+  max-width: 100%;
+  min-height: 0;
+  max-height: 100%;
+}
+
+.title-layout .scene-reading {
+  flex: none;
+  padding: .45em .6em;
+  background: transparent;
+  border: 0;
+  scrollbar-gutter: auto;
+}
+
+.scene-reading a,
+.story-controls .history-button {
+  transition-property: color, background-color, text-decoration-color;
+  transition-duration: var(--rollover-time);
+  transition-timing-function: ease-out;
+}
+
+.scene-reading a {
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: .035em .21em;
+  border-radius: .2em;
+  background: #503329;
+  color: var(--choice);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: .085em;
+  text-underline-offset: .15em;
+}
+
+.scene-reading a:hover {
+  background-color: #70493d;
+  color: #fff0de;
+}
+
+.title-layout .scene-reading a[data-passage] {
+  display: inline-block;
+  min-height: 48px;
+  padding: .12em .2em;
+  background: transparent;
+  color: #efd8c6;
+  font-size: clamp(1.9rem, 4.4vw, 3.25rem);
+  line-height: 1.25;
+  text-decoration-color: #c39888;
+  text-decoration-thickness: .055em;
+}
+
+.title-layout .scene-reading a[data-passage]:is(:hover, :focus-visible) {
+  background-color: transparent;
+  color: #fff0de;
+  text-decoration-color: #efd8c6;
+}
+
+@supports (background-clip: text) {
+  @media (forced-colors: none) {
+    .title-layout .scene-reading a[data-passage] {
+      background-image: linear-gradient(#efd8c6b8, #efd8c6b8), url("../impasto-pasta/img/impasto-pasta-title-v2.jpg");
+      background-position: center 85%;
+      background-size: 18rem auto;
+      background-clip: text;
+      color: transparent;
+    }
+    .title-layout .scene-reading a[data-passage]:is(:hover, :focus-visible) {
+      color: rgb(255 240 222 / 48%);
+    }
+  }
+}
+
+#story :is(a, button, .scene-reading):focus-visible {
+  outline: 2px solid #ffdc93;
+  outline-offset: 3px;
+}
+
+#story .scene-reading:focus-visible {
+  outline-offset: -4px;
+}
+
+.story-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px var(--gap);
+}
+
+.story-controls button:enabled {
+  cursor: pointer;
+}
+
+.story-controls .history-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border: 1px solid #89674a;
+  border-radius: 50%;
+  background: #241a16;
+  color: var(--choice);
+  font-size: 1.35rem;
+  opacity: 1;
+}
+
+.story-controls .history-button:hover {
+  opacity: 1;
+  background-color: #503329;
+  color: #fff0d1;
+}
+
+.story-controls .story-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  width: auto;
+  padding: 0 .65em;
+  border-radius: 1.5rem;
+  font-size: 1.05rem;
+}
+
+.story-controls .history-button:disabled { opacity: .55; }
+
+.story-controls .achievements-button,
+.achievements-dialog button {
+  min-height: 44px;
+  padding: 0 .65em;
+  border: 1px solid #89674a;
+  border-radius: 1.5rem;
+  background: var(--panel);
+  color: var(--choice);
+  font: 700 1rem Alegreya, Georgia, serif;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.story-controls .achievements-button:hover,
+.achievements-dialog button:hover {
+  background: #503329;
+  color: #fff0d1;
+}
+
+.story-controls .achievements-button:focus-visible,
+.achievements-dialog button:focus-visible {
+  outline: 2px solid #ffdc93;
+  outline-offset: 3px;
+}
+
+.achievements-dialog {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  padding: clamp(1rem, 4vw, 1.6rem);
+  overflow: auto;
+  scrollbar-color: #9a7560 var(--panel);
+  border: 1px solid #89674a;
+  border-radius: .45rem;
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.achievements-dialog::backdrop {
+  background: rgb(20 16 14 / 72%);
+}
+
+.achievements-dialog .achievements-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5em 1em;
+  margin-block-end: .7em;
+}
+
+.achievements-dialog h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  line-height: 1.15;
+}
+
+.achievements-heading form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4em;
+  margin: 0;
+}
+
+.achievements-dialog .ta-achievements-list > li[data-unlocked="true"] {
+  color: #fff2d7;
+  background: #433024;
+  border-color: #bf965b;
+  border-inline-start: .22em solid #edc780;
+}
+
+.achievements-dialog .ta-achievements-list > li[data-unlocked="false"] {
+  color: #d0c5bb;
+  background: #211e1d;
+  border-color: #635952;
+}
+
+[data-achievement-id="pasta-franks-marinara"],
+[data-achievement-id="pasta-shed-spaghetti"],
+[data-achievement-id="pasta-corner-lasagna"] {
+  --ta-icon-light: #9d5740;
+  --ta-icon-dark: #45241c;
+}
+
+[data-achievement-id="pasta-pink-ravioli"] {
+  --ta-icon-light: #976376;
+  --ta-icon-dark: #492b43;
+}
+
+[data-achievement-id="pasta-baked-ziti"],
+[data-achievement-id="pasta-pesto-wheels"] {
+  --ta-icon-light: #6a825e;
+  --ta-icon-dark: #273e38;
+}
+
+[data-achievement-id="pasta-tortellini-in-brodo"],
+[data-achievement-id="pasta-cacio-e-pepe"],
+[data-achievement-id="return-butter-dish"] {
+  --ta-icon-light: #627f94;
+  --ta-icon-dark: #24384b;
+}
+
+[data-achievement-id="platinum"] {
+  --ta-icon-light: #77849b;
+  --ta-icon-dark: #30344d;
+  --ta-icon-rim: #e0eaf4;
+}
+
+@media (min-width: 850px) and (min-aspect-ratio: 6/5),
+       (min-width: 560px) and (max-height: 500px) and (min-aspect-ratio: 6/5) {
+  .scene-layout {
+    grid-template-columns: minmax(0, 1fr) clamp(22rem, 32vw, 31rem);
+    grid-template-rows: minmax(0, 1fr);
+    gap: var(--gap);
+    padding: 0 var(--gap) var(--gap);
+  }
+
+  .scene-art {
+    max-height: 100%;
+    border-radius: 4px;
+  }
+
+  .pending-art {
+    width: min(100%, calc((100dvh - 2 * var(--gap)) * 1.75));
+  }
+
+  .scene-reading {
+    align-content: safe center;
+    border-width: 1px;
+    border-radius: 4px;
+  }
+
+  .scene-layout:not(:has(> .scene-art)) > .scene-reading {
+    grid-column: 1 / -1;
+    width: min(100%, 42rem);
+    justify-self: center;
+  }
+
+}
+
+@media (min-width: 560px) and (max-height: 500px) and (min-aspect-ratio: 6/5) {
+  .passage {
+    --reading-width: clamp(15rem, 40vw, 22rem);
+  }
+
+  .scene-layout,
+  .scene-layout.title-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--reading-width);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 0 var(--gap);
+    padding: 0 var(--gap) var(--gap);
+  }
+
+  .scene-layout > .scene-art {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    max-height: 100%;
+  }
+
+  .title-layout > .scene-art {
+    width: 100%;
+  }
+
+  .scene-layout > .scene-reading {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .scene-layout:not(.title-layout) > .scene-reading {
+    padding: clamp(12px, 1.8vw, 16px);
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+
+  .title-layout > .scene-reading {
+    align-self: center;
+    text-align: center;
+  }
+
+  .story-controls {
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #story {
+    --rollover-time: 0ms;
+  }
+
+  .passage {
+    animation-duration: 1ms !important;
+  }
+}
+
+/* twine-achievements 0.6.0 | MIT */
+:is([data-achievements-list], [data-achievement-journal])
+  :is(.ta-achievements-count, .ta-journal-count) {
+  margin-block: 0 0.4em;
+}
+
+:is([data-achievements-list], [data-achievement-journal])
+  :is(.ta-achievements-list, .ta-journal-list) {
+  margin-block: 0;
+  padding-inline-start: 1.4em;
+}
+
+.ta-toast {
+  position: fixed;
+  z-index: 1000;
+  inset-inline-end: max(1rem, env(safe-area-inset-right));
+  inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  max-inline-size: min(26rem, calc(100% - 2rem));
+  font-family: var(--ta-story-font-family, inherit);
+  font-size: var(--ta-story-font-size, inherit);
+  font-style: var(--ta-story-font-style, inherit);
+  font-weight: var(--ta-story-font-weight, inherit);
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+[data-achievements-list="toasts"] .ta-achievements-list {
+  display: grid;
+  gap: 0.5em;
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.ta-toast > span,
+[data-achievements-list="toasts"] .ta-achievements-list > li {
+  display: block;
+  padding: 0.55em 0.8em;
+  border: 1px solid currentColor;
+  border-radius: 0.35em;
+  background: var(--ta-toast-background, #222);
+  color: var(--ta-toast-color, #fff);
+  overflow-wrap: anywhere;
+}
+
+.ta-achievement-entry,
+.ta-toast > span:has(> .ta-achievement-icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+
+.ta-achievement-icon {
+  box-sizing: border-box;
+  inline-size: 2.8em;
+  block-size: 2.8em;
+  padding: 0.19em;
+  border: 1px solid var(--ta-icon-rim, #c3a980);
+  border-radius: 0.4em;
+  background: radial-gradient(ellipse at 32% 20%, var(--ta-icon-light, #806849), var(--ta-icon-dark, #30251e));
+  box-shadow: inset 0 0 0 2px #ffffff12, 0 1px 3px #0006;
+  object-fit: contain;
+  flex: none;
+}
+
+.ta-achievements-list [data-unlocked="false"] .ta-achievement-icon {
+  filter: grayscale(1);
+  opacity: 0.62;
+}
+
+.ta-achievement-description {
+  display: block;
+  font-size: 0.85em;
+}
+
+.ta-achievements-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  margin: 1em 0 0.5em;
+  font: inherit;
+  font-weight: bold;
+}
+
+.ta-achievements-group::after {
+  content: "";
+  flex: 1;
+  border-block-start: 1px solid currentColor;
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ta-toast > span {
+    animation: ta-toast-rise 420ms cubic-bezier(.18, .8, .22, 1) both;
+  }
+}
+
+@keyframes ta-toast-rise {
+  from { transform: translateY(calc(100% + max(1rem, env(safe-area-inset-bottom)))); }
+  to { transform: translateY(0); }
+}
+
+:: Story JavaScript [script]
+/*
+ * twine-achievements 0.6.0 | MIT License
+ * Copyright (c) 2026 twine-achievements contributors
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+(function (window) {
+  "use strict";
+
+  const document = window.document;
+  // Keep placeholders and styles from the first release working.
+  const listSelector = "[data-achievements-list], [data-achievement-journal]";
+  const platinumId = "platinum";
+
+  function createStorage(ifid) {
+    const memory = new Set();
+    const prefix = ifid && `twine-achievements:v1:${encodeURIComponent(ifid)}:`;
+    const tiers = prefix ? ["localStorage", "sessionStorage"] : [];
+
+    return {
+      has(id) {
+        if (memory.has(id)) return true;
+
+        for (const tier of tiers) {
+          try {
+            if (window[tier].getItem(prefix + id) === "1") {
+              return true;
+            }
+          } catch {
+            // A browser can deny access to the storage object or to its methods.
+          }
+        }
+        return false;
+      },
+
+      remember(id) {
+        // A separate key for each ID keeps writes from replacing other unlocks.
+        for (const tier of tiers) {
+          try {
+            const storage = window[tier];
+            const key = prefix + id;
+            storage.setItem(key, "1");
+            if (storage.getItem(key) === "1") return;
+          } catch {
+            // Try the next tier if the browser prevents saving or reading the unlock.
+          }
+        }
+        memory.add(id);
+      },
+
+      clear() {
+        memory.clear();
+        for (const tier of tiers) {
+          try {
+            const storage = window[tier];
+            // Removing a key can reorder the remaining indexes.
+            const keys = [];
+            for (let i = 0; i < storage.length; i++) {
+              const key = storage.key(i);
+              if (key?.startsWith(prefix)) keys.push(key);
+            }
+            for (const key of keys) storage.removeItem(key);
+          } catch {
+            // The other storage tier may still be available.
+          }
+        }
+      }
+    };
+  }
+
+  function createIcon(src) {
+    const image = document.createElement("img");
+    image.className = "ta-achievement-icon";
+    image.alt = "";
+    image.src = src;
+    return image;
+  }
+
+  function createToast(fontSource) {
+    const status = document.createElement("div");
+    status.className = "ta-toast";
+    status.setAttribute("role", "status");
+    status.setAttribute("aria-atomic", "true");
+    document.body.append(status);
+
+    const messages = [];
+    let timer;
+
+    function showNext() {
+      timer = undefined;
+      if (!messages.length) return;
+
+      // Leave the live region empty briefly before inserting a new announcement.
+      timer = window.setTimeout(() => {
+        if (fontSource) {
+          const font = window.getComputedStyle(fontSource);
+          for (const property of ["font-family", "font-size", "font-style", "font-weight"]) {
+            status.style.setProperty(`--ta-story-${property}`, font.getPropertyValue(property));
+          }
+        }
+
+        const message = document.createElement("span");
+        const { id, name, icon } = messages.shift();
+        message.dataset.achievementId = id;
+        if (icon) message.append(createIcon(icon));
+        message.append(`Achievement unlocked: ${name}`);
+        status.append(message);
+
+        timer = window.setTimeout(() => {
+          message.remove();
+          showNext();
+        }, 3500);
+      }, 50);
+    }
+
+    return {
+      enqueue(achievement) {
+        messages.push(achievement);
+        if (timer === undefined) showNext();
+      },
+      clear() {
+        window.clearTimeout(timer);
+        timer = undefined;
+        messages.length = 0;
+        status.replaceChildren();
+      }
+    };
+  }
+
+  function create({ ifid, achievements, hideLocked = true, platinum = true, platinumIcon, toastFontSource }) {
+    const definitions = new Map();
+    const defaultVisibility = hideLocked ? "hidden" : "named";
+    for (const { id, name, icon, description, visibility = defaultVisibility } of achievements) {
+      if (typeof id !== "string" || !id.trim() || typeof name !== "string" || !name.trim()) {
+        throw new TypeError("Each achievement needs a non-empty id and name.");
+      }
+      if (definitions.has(id)) {
+        throw new Error(`Duplicate achievement id: ${id}`);
+      }
+      if (visibility !== "named" && visibility !== "hidden") {
+        throw new TypeError(`Achievement "${id}" needs visibility "named" or "hidden".`);
+      }
+      definitions.set(id, { id, name, icon, description, visibility });
+    }
+
+    const hasPlatinum = platinum && definitions.size > 0;
+    if (hasPlatinum && definitions.has(platinumId)) {
+      throw new Error('The id "platinum" is reserved for the automatic completion achievement.');
+    }
+    const requiredIds = hasPlatinum ? [...definitions.keys()] : [];
+    if (hasPlatinum) definitions.set(platinumId, {
+      id: platinumId,
+      name: "Platinum",
+      visibility: "named",
+      description: "Unlock all other achievements.",
+      icon: platinumIcon
+    });
+
+    const storage = createStorage(ifid?.trim().toUpperCase());
+    const toast = createToast(toastFontSource);
+
+    function isUnlocked(id) {
+      return definitions.has(id) && storage.has(id);
+    }
+
+    function renderAchievements(root = document) {
+      const targets = root.querySelectorAll(listSelector);
+      if (targets.length === 0) return;
+
+      const list = document.createElement("ul");
+      list.className = "ta-achievements-list ta-journal-list";
+      let unlockedCount = 0;
+
+      for (const [id, { name, icon, description, visibility }] of definitions) {
+        const unlocked = isUnlocked(id);
+        const item = document.createElement("li");
+        item.dataset.unlocked = String(unlocked);
+        if (unlocked) unlockedCount++;
+        if (unlocked || visibility === "named") {
+          item.dataset.achievementId = id;
+          const entry = document.createElement("span");
+          entry.className = "ta-achievement-entry";
+          if (icon) entry.append(createIcon(icon));
+          const label = document.createElement("span");
+          label.textContent = unlocked ? name : `${name} (locked)`;
+          if (description) {
+            const hint = document.createElement("span");
+            hint.className = "ta-achievement-description";
+            hint.textContent = description;
+            label.append(hint);
+          }
+          entry.append(label);
+          item.append(entry);
+        } else {
+          item.textContent = "Hidden Achievement";
+        }
+        list.append(item);
+      }
+
+      const count = document.createElement("p");
+      count.className = "ta-achievements-count ta-journal-count";
+      count.textContent = `${unlockedCount} of ${definitions.size} achievements unlocked`;
+
+      for (const target of targets) {
+        const entries = list.cloneNode(true);
+        if (!target.hasAttribute("data-group-by-state")) {
+          target.replaceChildren(count.cloneNode(true), entries);
+          continue;
+        }
+        const groups = document.createDocumentFragment();
+        for (const [state, title] of [["true", "Unlocked"], ["false", "Locked"]]) {
+          const rows = entries.querySelectorAll(`[data-unlocked="${state}"]`);
+          if (!rows.length) continue;
+          const heading = document.createElement("h2");
+          heading.className = "ta-achievements-group";
+          heading.textContent = title;
+          const group = list.cloneNode(false);
+          group.setAttribute("aria-label", title);
+          group.append(...rows);
+          groups.append(heading, group);
+        }
+        target.replaceChildren(count.cloneNode(true), groups);
+      }
+    }
+
+    function award(id) {
+      storage.remember(id);
+      toast.enqueue(definitions.get(id));
+    }
+
+    function awardPlatinum() {
+      if (hasPlatinum && !isUnlocked(platinumId) && requiredIds.every(isUnlocked)) {
+        award(platinumId);
+      }
+    }
+
+    function unlock(id) {
+      if (hasPlatinum && id === platinumId) return false;
+      if (!definitions.has(id) || isUnlocked(id)) return false;
+
+      award(id);
+      awardPlatinum();
+      renderAchievements();
+      return true;
+    }
+
+    awardPlatinum();
+    return Object.freeze({
+      unlock,
+      isUnlocked,
+      resetAchievements() {
+        storage.clear();
+        toast.clear();
+        renderAchievements();
+      },
+      renderAchievements,
+      renderJournals: renderAchievements
+    });
+  }
+
+  function createForTwine(achievements, options = {}) {
+    const storyData = document.querySelector("tw-storydata[ifid]");
+    return create({ ...options, achievements, ifid: storyData?.getAttribute("ifid") });
+  }
+
+  window.TwineAchievements = Object.freeze({ create, createForTwine });
+})(window);
+window.achievements = window.TwineAchievements.createForTwine([
+  { id: "pasta-franks-marinara", name: "Frank’s leftover marinara",
+    description: "Go home and eat the spaghetti left over from Frank’s.",
+    icon: "../impasto-pasta/img/achievement-icons/franks-leftover-marinara.png" },
+  { id: "pasta-pink-ravioli", name: "Pink ravioli",
+    description: "Hold the flower over the family’s table and stay for a raviolo.",
+    icon: "../impasto-pasta/img/achievement-icons/pink-ravioli.png" },
+  { id: "pasta-buttered-farfalle", name: "Buttered bow ties",
+    description: "Move the family’s table out of the rain and let the boy serve you.",
+    icon: "../impasto-pasta/img/achievement-icons/buttered-bow-ties.png" },
+  { id: "pasta-cacio-e-pepe", name: "Cacio e pepe",
+    description: "At the mountain supper, ask the diners to move down one seat.",
+    icon: "../impasto-pasta/img/achievement-icons/cacio-e-pepe.png" },
+  { id: "pasta-tortellini-in-brodo", name: "Tortellini in brodo",
+    description: "Take a plate to the far end of the mountain table and stay for soup.",
+    icon: "../impasto-pasta/img/achievement-icons/tortellini-in-brodo.png" },
+  { id: "pasta-baked-ziti", name: "Corzetti stampati",
+    description: "Sign for the fir tree’s delivery and accept its invitation to dinner.",
+    icon: "../impasto-pasta/img/achievement-icons/corzetti-stampati.png" },
+  { id: "pasta-pesto-wheels", name: "Wagon wheels with pesto",
+    description: "Find the mailbox and join the delivery driver on her break.",
+    icon: "../impasto-pasta/img/achievement-icons/wagon-wheels-with-pesto.png" },
+  { id: "pasta-shed-spaghetti", name: "Tagliatelle al ragù bolognese",
+    description: "Help unfold the chair at the wheat shed and choose the tagliatelle.",
+    icon: "../impasto-pasta/img/achievement-icons/tagliatelle-al-ragu-bolognese.png" },
+  { id: "pasta-corner-lasagna", name: "The corner piece of lasagna",
+    description: "Help with the chair at the wheat shed and ask for a corner piece.",
+    icon: "../impasto-pasta/img/achievement-icons/corner-piece-of-lasagna.png" },
+  { id: "return-butter-dish", name: "Returned the butter dish", visibility: "hidden",
+    description: "Carry the family’s butter dish to the man who has its lid.",
+    icon: "../impasto-pasta/img/achievement-icons/returned-the-butter-dish.png" }
+], {
+  hideLocked: false,
+  platinumIcon: "../impasto-pasta/img/achievement-icons/platinum.png",
+  toastFontSource: document.querySelector("#story")
+});
+
+document.addEventListener("click", (event) => {
+  if (event.target.closest(".reset-achievements")) {
+    if (window.confirm("Clear all achievements for this edition of Impasto Pasta? You’ll stay at this passage.")) {
+      window.achievements.resetAchievements();
+    }
+    return;
+  }
+  const button = event.target.closest(".achievements-button");
+  if (!button) return;
+
+  const dialog = document.querySelector(".achievements-dialog");
+  window.achievements.renderAchievements(dialog);
+  dialog.showModal();
+});
+
+$(document).on(":passagedisplay", () => {
+  document.querySelector('[data-story-action="undo"]').disabled = State.length <= 1;
+  document.querySelector('[data-story-action="redo"]').disabled = State.length >= State.size;
+});
+
+$(document).on("click", '[data-story-action="undo"]', () => Engine.backward());
+$(document).on("click", '[data-story-action="redo"]', () => Engine.forward());
+$(document).on("click", '[data-story-action="reset"]', () => Engine.restart());
+
+:: StoryInterface
+<nav class="story-controls" aria-label="Story controls">
+  <button type="button" class="history-button" data-story-action="undo" aria-label="Undo">↶</button>
+  <button type="button" class="history-button" data-story-action="redo" aria-label="Redo">↷</button>
+    <button type="button" class="history-button story-reset" data-story-action="reset">Reset game</button>
+  <button type="button" class="achievements-button" aria-haspopup="dialog">Achievements</button>
+</nav>
+<dialog class="achievements-dialog" aria-labelledby="achievements-title"><div class="achievements-heading"><h1 id="achievements-title">Achievements</h1><form method="dialog"><button type="button" class="reset-achievements">Reset achievements</button><button type="submit" autofocus>Close</button></form></div><div data-achievements-list="toasts" data-group-by-state></div></dialog>
+<div id="passages" aria-live="polite"></div>
+
+
+:: Title Card {"position":"1125,200","size":"100,100"}
+<div class="scene-layout title-layout"><img class="scene-art" src="../impasto-pasta/img/impasto-pasta-title-v2.jpg" alt="Impasto Pasta. It was nearly dinnertime. A strand of spaghetti curls through the title and trails into an open manhole.">
+<nav class="scene-reading" aria-label="Start the story">[[Go for a little stroll->The Portal To Another World]]</nav></div>
+
+
+:: Magical World Entryway {"position":"1150,625","size":"100,100"}
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/magical-arrival.jpg" alt="Red flowers and wheat seen from near the ground.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0">The wind's been knocked right out of your chest and can you really be so surprised?  It could have been <strong>so</strong> much worse.  You're laid out on the ground somewhere and it doesn't look like anywhere within walking distance of your house.  Even the smell is quite different.  A gentle zephyr brushes your face and bends stalks of wheat and little red flowers.  The flowers are like nothing you've ever seen, papery like peonies but dense little bundles like roses.
+
+Once you've caught your breath, you could try to [[stand up->Magical World Expanse]].</section></div>
+
+
+:: Home {"position":"1300,425","size":"100,100"}
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/the-cottage.jpg" alt="A cottage along a cobblestone lane.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0">You've made it home.  That sure was odd.  You hope the city takes care of what was clearly some kind of electrical safety hazard. In the meantime, you might as well [[go inside->Inside House]].</section></div>
+
+
+:: Inside House {"position":"1450,500","size":"100,100"}
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/cottage-inside.jpg" alt="A warmly lit room inside the cottage.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0">Well, wasn't that a nice walk?  You feel so refreshed and ready to do some chores.  You have "Thank You" cards to write, the laundry detergent tray and the crumb tray in your toaster need to be cleaned, and you want to write a really sincere online review for the lady who cuts your hair.  Later you could watch a movie.  You've heard Parker Posey is in a nice, normal romantic comedy.  Can you imagine?  You can't stay up too late though, you want to be fresh for work in the morning.
+
+There's probably some leftover [[pasta marinara]] from Frank's in the fridge.</section></div>
+
+
+:: Mission Statement {"position":"700,25","size":"100,100"}
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/portal-to-another-world.jpg" alt="A vortex spiraling inside an open manhole.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0"><h1>Mission Statement and Game Notes</h1>The mission of this game, this work of interactive fiction, is to be fun, loving, inspiring, and to match the illustrations.
+
+I want to create a consistent sense of surprise to leverage all the possibilities that having a ceaseless well of AI illustration offers.  No possiblity should be off the table.  I want the work to be like a warm blanket of fun, but not as weird and bland as AI writing is by itself.  Something should always be happening.
+
+In each ending (except going home?) you find one of the pasta impostos.  That's right, you're hungry for dinner and you find some pasta: pasta bolognese, cacio e pepe, ravioli, etc. painted in the pasta style.  Each one will be like a numbered win card.
+
+<h3>Soft Linking Tech Note</h3>How I made a softlink from my temp file to my desktop:
+
+First I made sure dev mode was enabled, then launched <code>cmd</code> as an administrator, then I executed the following command:
+
+<code>C:\WINDOWS\system32&gt;mklink /D &quot;C:\Users\Daniel Talsky\AppData\Local\Temp\impasto-journey&quot; &quot;C:\Users\Daniel Talsky\Desktop\impasto-journey&quot;</code>
+
+it outputs:
+
+<code>symbolic link created for C:\Users\Daniel Talsky\AppData\Local\Temp\impasto-journey &lt;&lt;===&gt;&gt; C:\Users\Daniel Talsky\Desktop\impasto-journey</code>
+
+Return to the [[title page->Title Card]].</section></div>
+
+
+:: Magical World Expanse {"position":"1150,775","size":"100,100"}
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/magical-world-entryway-v2.jpg" alt="Scarlet flowers sway beside wind-bent golden wheat. Firs edge the field on the left, and lightning forks over distant blue mountains beneath rose-lit storm clouds.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0">What have you done?  This is absolutely the last time you're stepping into a portal in the middle of the street.  This is clearly some type of magical adventure thing, and the timing isn't great because it was almost dinner time.  The gentle breeze has turned into a bluster of wind, and lighting crackles in the sky in the distance.  There may be a safety issue here, and you consider finding shelter.
+
+Or, no...you're not in a magical land every day, you could take your own advice and stop and [[smell the flowers]].  The storm is on the horizon, however, and maybe you could [[head for the mountains]], [[head for a small forest]] of evergreens behind you, or just [[walk directly forward->Field of Wheat]] into the field of... it looks a lot like wheat.</section></div>
+
+
+:: smell the flowers {"position":"625,750","size":"100,100"}
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/smell-the-flowers-v4.jpg" alt="Four tiny diners share a table beneath a scarlet blossom. The mother in mustard yellow tips rain from the butter dish beside her red-haired daughter in plum.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0">You bend down softly and inhale.  The red flowers explode with the smell of dreams and cinnamon buns.  It mixes with the smell of the storm and your own memories...
+
+...until your memories are interrupted by a small voice, "Could you possibly snuffle about in another direction, we are trying to eat."
+
+A small family of four is dining al fresco almost directly under the flower. It’s the mother speaking, the one in the mustard-yellow dress. A raindrop lands in their butter dish. As she pours it off the edge of the table, her red-haired daughter pulls her plum skirt out of the way.
+
+You could [[hold the flower over the table->Hold the Flower]] to shelter them, or [[offer to move the whole dinner->Move the Dinner]].</section></div>
+
+
+:: head for the mountains {"position":"600,500","size":"100,100"}
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/path-towards-mountains-v3.jpg" alt="A wet path leads to a doorway cut deep into the cliff. A little red rug lies in the rain outside, with a closed stone door at the back of the recess.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0">You head for the largest of the mountains.
+
+At the end of the path there’s a door set into the rock. Somebody has put a little rug out in the rain. You’re tempted to [[knock on the stone door->Dinner with the Dead]] just to mention the rug.</section></div>
+
+
+:: head for a small forest {"position":"600,625","size":"100,100"}
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/a-single-evergreen-v2.jpg" alt="Beneath the sweeping blue boughs of a huge evergreen, a driver in an orange raincoat holds up her phone with a paper takeaway bag at her side.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0">On your way towards the forest you encounter a single, mighty evergreen tree.
+
+A delivery driver is standing underneath it with a hot paper bag and a phone.
+
+“I’ve got pasta for the tree,” she says. She looks at the tree. She looks at you.
+
+“Are you the tree?”
+
+You could probably [[sign for the tree->Sign for the Tree]]. If she needs proof you’re at the right tree, you could [[help her find the house number->Find the Mailbox]].</section></div>
+
+
+:: Field of Wheat {"position":"625,875","size":"100,100"}
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/stormy-field-v2.jpg" alt="Up ahead in the wheat, a farmer wrestles a half-open folding chair through a red shed door with one hand. A white colander dangles from the other.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0">You head into the fields as the storm gathers and disperses.  Is it growing stronger or dissipating?  You can't tell.
+
+Up ahead a farmer is trying to get a folding chair through a shed door while holding a colander.
+
+Do you [[take the chair->The Wheat Shed]] before he drops it, or [[keep walking along the drainage ditch->The Path Between the Fields]] and let him have his privacy?</section></div>
+
+
+:: pasta marinara [pasta-ending pasta-franks-marinara] {"position":"1675,625","size":"100,100"}
+<<run window.achievements.unlock("pasta-franks-marinara")>>\
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/impasto-pasta-at-home-v3.jpg" alt="Leftover spaghetti and marinara in an open takeout box.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0"><p class="plate-number">Supper 1 of 9</p><h1>Frank’s leftover marinara</h1>The noodles are a little mushy, and sticky, and the marinara is too sugary.  Is it really worth it to keep going to Frank's anymore?
+
+~ fin ~
+
+Care to [[try another evening->The Portal To Another World]]?</section></div>
+
+
+:: The Portal To Another World {"position":"1125,325","size":"100,100"}
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/portal-to-another-world.jpg" alt="A brightly colored vortex inside a cobblestone manhole.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0">On a little stroll down a super cute cobblestone street near your house, you find a manhole cover has been removed. Instead of a ladder leading down to the street's infrastructure, you see a vortex, crackling with energy.
+
+Do you [[step off the precipice->Magical World Entryway]], letting your body fall into the vortex, or do you just [[walk home->Home]]?</section></div>
+
+
+:: Hold the Flower {"position":"100,1050","size":"100,100"}
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/a-very-small-napkin-v3.jpg" alt="Beneath a rain-beaded scarlet petal, the red-haired daughter in plum holds a little cream napkin out to you by one corner. Her family looks on from the table.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0">You bend the flower over the table. This works beautifully for about a second. Then all the water the flower was holding runs down the inside of your sleeve.
+
+“Oh, your arm,” says the red-haired daughter. She holds out a napkin the size of a postage stamp. It is very nicely hemmed.
+
+Her mother has made pink ravioli. She offers you one while your sleeve dries, so you [[put out your dry hand->Pink Ravioli]].</section></div>
+
+
+:: Move the Dinner {"position":"245,1050","size":"100,100"}
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/under-the-leaf-v2.jpg" alt="Under a broad green leaf, a little boy inspects the pebble holding the supper table steady.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0">“Under that big leaf, if you don’t mind,” says the mother. “Everybody hold your glass.”
+
+You carry the table under the leaf. One leg is short, so you wedge a bit of flat gravel underneath. The little boy nudges his glass back and forth. You can see that he preferred it when the table wobbled.
+
+“Will you [[have some of mine->Buttered Bow Ties]]?” he asks.
+
+His mother sets out a fifth plate. “Or if you’re going past my brother’s shed, would you [[take him the butter dish->Return the Butter Dish]]? He has the lid. I don’t know why he always has the lid.”</section></div>
+
+
+:: Pink Ravioli [pasta-ending pasta-pink-ravioli] {"position":"100,1200","size":"100,100"}
+<<run window.achievements.unlock("pasta-pink-ravioli")>>\
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/pink-ravioli-v2.jpg" alt="Six tiny, crimped beet ravioli sit on a saucer in the visitor’s palm. The mother in mustard yellow points to her handiwork.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0"><p class="plate-number">Supper 2 of 9</p><h1>Pink ravioli</h1>The raviolo is smaller than a grain of rice, with brown butter in every groove where somebody pressed it shut with a fork. The lemon in the ricotta lasts longer than the raviolo does.
+
+You tell the mother what a lovely use she’s found for the red flowers.
+
+“Beets,” she says. “God, don’t eat those.”
+
+She brings you a saucer with six more on it. By the time you finish, your sleeve is dry as far as the elbow.
+
+~ fin ~
+
+Care to [[try another evening->The Portal To Another World]]?</section></div>
+
+
+:: Return the Butter Dish {"position":"245,1360","size":"100,100"}
+<<run window.achievements.unlock("return-butter-dish")>>\
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/wheat-shed-v2.jpg" alt="At the shed door the farmer has both a folding chair and a colander on his hands.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0">You carry the butter dish in your cupped hand. A man at the shed door is trying to manage a folding chair and a colander at the same time.
+
+“Oh, good,” he says when he sees the dish. “I’ve got the lid.” He says this like you might have been worried. You set down the dish so you can [[take the chair->The Wheat Shed]].</section></div>
+
+
+:: Dinner with the Dead {"position":"490,1050","size":"100,100"}
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/mountain-supper-v2.jpg" alt="A wispy father in slippers passes a tureen while the other ghosts make room at a long red table.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0">“Come in,” says a woman. “You’re just in time to dine with the dead.”
+
+There’s a long table inside, and the dead are already seated. The woman picks up a plate for you. “You can sit here if you can get my father to move.”
+
+Is it rude to [[ask the dead to move down one->Move Down One]]? There’s room if you [[carry your plate to the other end->The Other End]].</section></div>
+
+
+:: Move Down One {"position":"420,1200","size":"100,100"}
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/mountain-supper-v2.jpg" alt="A wispy father in slippers passes a tureen while the other ghosts make room at a long red table.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0">“Well, sure,” says her father. “I thought you all liked sitting way over there.”
+
+He moves down one. Then everybody moves down one. The woman takes your plate back and sets it in the space directly in front of you. Somebody at the other end sends down a pepper mill. By the time it gets to you, six people have explained how to turn it. You might as well [[have some tonnarelli->Cacio e Pepe]] while the pepper’s here.</section></div>
+
+
+:: The Other End {"position":"560,1200","size":"100,100"}
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/the-good-chair-v2.jpg" alt="A ghost in a striped cardigan brings a soup tureen to a well-worn chair.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0">At the far end there’s plenty of room. The father watches you set down your plate.
+
+“That’s my good chair,” he says. “Let me have dinner down there with you.” He brings a tureen and a second chair, which he says is also his good chair. You try them both. He’s right about the first one. You settle into it and [[hold out your soup bowl->Tortellini in Brodo]].</section></div>
+
+
+:: Cacio e Pepe [pasta-ending pasta-cacio-e-pepe] {"position":"420,1350","size":"100,100"}
+<<run window.achievements.unlock("pasta-cacio-e-pepe")>>\
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/cacio-e-pepe-v2.jpg" alt="A fork lifts square-cut tonnarelli coated in pecorino and cracked black pepper from a deep blue bowl.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0"><p class="plate-number">Supper 4 of 9</p><h1>Cacio e pepe</h1>Hot tonnarelli, a lot of pecorino, and enough black pepper to make you sneeze once.
+
+“Bless you,” says the entire table. They sound genuinely glad to have had the opportunity.
+
+Down at the end a woman cups a hand to her ear. “What did I miss?”
+
+You take another turn with the pepper mill. Well, why shouldn't she have a nice evening too?
+
+~ fin ~
+
+Care to [[try another evening->The Portal To Another World]]?</section></div>
+
+
+:: Sign for the Tree {"position":"730,1050","size":"100,100"}
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/sign-for-the-tree-v2.jpg" alt="A low evergreen bough catches the paper handles of a takeaway bag.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0">You sign with your finger. It comes out looking like two little mountains and a worm. You’ve never signed anything that looked so much like the view.
+
+“I’ll put ‘handed to resident,’” she says, and gives you the bag. A branch lowers itself to about the height of a countertop. There are two little foil trays inside. The branch keeps nudging one of them against your coat. Apparently you’re invited to [[stay for dinner->Corzetti Stampati]].</section></div>
+
+
+:: Find the Mailbox {"position":"870,1050","size":"100,100"}
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/delivery-under-the-fir-v3.jpg" alt="Large cream numerals read 27 on the green mailbox. Beneath the blue fir, the driver looks over with her phone in hand and the paper bag at her feet.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0">Around the far side there’s a little green mailbox. You turn its number toward the driver so she doesn’t have to get out of the dry spot. She takes a picture of the bag. A branch picks it up.
+
+“Have you been able to stop for dinner?” you ask her.
+
+She looks at the clock on her phone. “I get twenty minutes,” she says. “Sometimes I take them all in the same place.” There’s an empty passenger seat in her van. She takes a stack of gas receipts off it so you can [[keep her company on her break->Wagon Wheels]].</section></div>
+
+
+:: Corzetti Stampati [pasta-ending pasta-baked-ziti] {"position":"730,1200","size":"100,100"}
+<<run window.achievements.unlock("pasta-baked-ziti")>>\
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/corzetti-stampati-v1.jpg" alt="Thin golden pasta discs overlap in pale pine-nut sauce in a foil tray on a fir bough. A little fir is pressed into the dough of the top disc, right down to its drooping branches.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0"><p class="plate-number">Supper 6 of 9</p><h1>Corzetti stampati</h1>The corzetti are thin round coins of pasta. Two come up together on your fork. You ease them apart and a little pine-nut sauce slips down your thumb.
+
+There’s a fir pressed into each one. You look up at your host. Even the lowest branch goes down at the same angle. The tree has its own pasta stamp.
+
+You hold up the first forkful in the direction of the trunk. After a moment the branch lifts its container half an inch.
+
+It's very pleasant eating with the tree. Neither of you feels called upon to say anything about the weather.
+
+~ fin ~
+
+Care to [[try another evening->The Portal To Another World]]?</section></div>
+
+
+:: The Wheat Shed {"position":"1050,1050","size":"100,100"}
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/wheat-shed-v2.jpg" alt="A folding chair barely fits through the doorway of a shed in the wheat.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0">You turn the chair sideways and get it through the door. Inside there’s another chair, a hot plate, and a pot of tagliatelle. Rain starts coming off the roof in sheets.
+
+“How much wheat do you have to grind for dinner?” you ask. You’re trying to be polite about what seems like a very long evening.
+
+“Oh, I buy the tagliatelle at the store,” he says. “Can you unfold that the rest of the way?”
+
+He lifts a towel off a red pan. “There’s lasagna from my sister, too. Tell me if you want a corner. Everybody says they don't mind and then they look where I'm cutting.”
+
+You’d be happy to [[unfold your chair and have the tagliatelle->Tagliatelle in the Shed]]. Then again, the way he’s holding the knife, this might be the time to [[admit you’d like a corner->The Corner Piece]].</section></div>
+
+
+:: Tagliatelle in the Shed [pasta-ending pasta-shed-spaghetti] {"position":"1020,1200","size":"100,100"}
+<<run window.achievements.unlock("pasta-shed-spaghetti")>>\
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/shed-tagliatelle-v5.jpg" alt="Raised strokes of golden paint form overlapping tagliatelle ribbons, with russet dabs of meat ragù between them. One ribbon curls onto the cream plate beside a fork on the blue table.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0"><p class="plate-number">Supper 8 of 9</p><h1>Tagliatelle al ragù bolognese</h1>He tosses the tagliatelle with the ragù his sister put aside when she made the lasagna. There’s a spoonful left in the pan. He scrapes it onto your plate.
+
+He puts the colander under a drip. Then he thinks about it, takes it away, and puts the saucepan there instead.
+
+“This is why I like having somebody over,” he says.
+
+You haven't done anything but sit there eating his tagliatelle, but it does seem like the wrong time to mention it. You tilt your plate to get the last of the sauce.
+
+~ fin ~
+
+Care to [[try another evening->The Portal To Another World]]?</section></div>
+
+
+:: The Path Between the Fields {"position":"1250,870","size":"100,100"}
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/the-water-ditch-v2.jpg" alt="A blunt russet shoe stops beside a pool where a cottage and a pink speck of gum appear among the cobblestones.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0">The path takes you past a ditch half full of water. In the water you can see a stretch of very familiar cobblestones. You lean over and realize you’re looking at them from underneath.
+
+You're pretty sure that's your street. There's the pink piece of gum by the curb that looks a little like Maine.
+
+If that’s Maine, you could probably [[put a foot through and go home->Through the Ditch]]. Behind you the chair rattles again. There’s still time to [[turn back and give him a hand->The Wheat Shed]].</section></div>
+
+
+:: Through the Ditch {"position":"1420,870","size":"100,100"}
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/the-cottage.jpg" alt="A cottage waits along the cobblestone lane.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0">You put a foot through the water and find yourself standing on the cobblestones near your house. Both shoes are wet. It seems unfair that the second shoe is wet, since you only put one foot in.
+
+At home you stuff newspaper into the shoes. You’ve never been particularly impressed by this trick, but the whole point of having kept the newspaper was for an occasion like this.
+
+You go into the kitchen in your socks. There's a box from Frank's in the fridge with your handwriting on it. All you have to do is [[warm up the leftover pasta->pasta marinara]]. Well, that's dinner taken care of.</section></div>
+
+
+:: Buttered Bow Ties [pasta-ending pasta-buttered-farfalle] {"position":"245,1200","size":"100,100"}
+<<run window.achievements.unlock("pasta-buttered-farfalle")>>\
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/buttered-farfalle-v2.jpg" alt="The boy straightens golden pasta bow ties on a plate beside the visitor’s much larger hand.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0"><p class="plate-number">Supper 3 of 9</p><h1>Buttered bow ties</h1>The boy gives you all the crooked bow ties and explains that these are the good ones. He's keeping the three straight ones to wear to weddings.
+
+“Do you get invited to a lot of weddings?” you ask.
+
+“Three so far,” he says. His mother looks interested to hear this.
+
+They’re slippery with butter and still a little firm in the pinch. You eat the whole plate very carefully. You'd hate to eat anything he was planning to wear.
+
+~ fin ~
+
+Care to [[try another evening->The Portal To Another World]]?</section></div>
+
+
+:: Tortellini in Brodo [pasta-ending pasta-tortellini-in-brodo] {"position":"560,1350","size":"100,100"}
+<<run window.achievements.unlock("pasta-tortellini-in-brodo")>>\
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/tortellini-in-brodo-v2.jpg" alt="Golden folded tortellini float in clear broth in a blue-rimmed bowl.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0"><p class="plate-number">Supper 5 of 9</p><h1>Tortellini in brodo</h1>Seven little tortellini bob to the surface. The broth is clear and very hot and tastes like somebody has been home all afternoon.
+
+“Made these with my wife in 1986,” the father says.
+
+You stop with the spoon halfway to your mouth.
+
+“Different batch,” he adds. From the other end of the table his wife says, “It was 1985.”
+
+You finish your soup in the good chair.
+
+~ fin ~
+
+Care to [[try another evening->The Portal To Another World]]?</section></div>
+
+
+:: Wagon Wheels [pasta-ending pasta-pesto-wheels] {"position":"870,1200","size":"100,100"}
+<<run window.achievements.unlock("pasta-pesto-wheels")>>\
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/pesto-wheels-v2.jpg" alt="Pesto clings inside the spokes of little pasta wheels in an enamel lunch-tin lid on the dashboard. One wheel has rolled to the far end.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0"><p class="plate-number">Supper 7 of 9</p><h1>Wagon wheels with pesto</h1>She's made pesto and mixed it with the little wagon wheels because the pesto gets into all the spokes. She puts some for you in the lid of her lunch tin.
+
+You eat with the wipers on the slow setting. One wheel gets away from you and rolls the entire length of the lid before falling over.
+
+“I've been trying to do that for three days,” she says. You finish what's in the lid and pass it over so she can have a go.
+
+~ fin ~
+
+Care to [[try another evening->The Portal To Another World]]?</section></div>
+
+
+:: The Corner Piece [pasta-ending pasta-corner-lasagna] {"position":"1160,1200","size":"100,100"}
+<<run window.achievements.unlock("pasta-corner-lasagna")>>\
+<div class="scene-layout"><img class="scene-art" src="../impasto-pasta/img/corner-lasagna.jpg" alt="A corner slice of lasagna shows layers of ragù, béchamel and a crisp upright edge.">
+<section class="scene-reading" aria-label="Passage text" tabindex="0"><p class="plate-number">Supper 9 of 9</p><h1>The corner piece of lasagna</h1>He cuts you a corner big enough to require the spatula and some fairly personal assistance from a thumb. The edge curls up over the layers of ragù and white sauce like the part of a book cover that always gets bent in your bag.
+
+You save that bit until last. He's doing the same thing across the table. For a minute the only sound is rain on the roof and the two of you crunching.
+
+“Would've been a shame,” he says, “to give you a middle.”
+
+~ fin ~
+
+Care to [[try another evening->The Portal To Another World]]?</section></div>
+
+
+:: Illustration Pending [draft] {"position":"1675,1200","size":"100,100"}
+<strong>To Be<br>Painted Later</strong><small>The picture stepped out for dinner. It said to start without it.</small>

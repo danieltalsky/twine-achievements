@@ -6,7 +6,7 @@ Console games have achievements. Why can’t your Twine game?
 
 Reward your players for finding all nine endings to your story. Or for pressing the big red button twenty times, just to see if anything happens.
 
-Add a little JavaScript and CSS to your Harlowe or Snowman story and choose when each achievement pops up. When someone earns the last one, they get **Platinum**. Yes, someone can platinum your Twine game.
+Add a little JavaScript and CSS to your Harlowe, SugarCube, or Snowman story and choose when each achievement pops up. When someone earns the last one, they get **Platinum**. Yes, someone can platinum your Twine game.
 
 ## See it in action
 
@@ -15,26 +15,28 @@ Add a little JavaScript and CSS to your Harlowe or Snowman story and choose when
 One choice, two endings, about thirty seconds to Platinum. Pick a route, watch your first achievement pop up, then try the other route to complete the set. This is what achievements look like with the default styling.
 
 - [Play in Harlowe](https://danieltalsky.github.io/twine-achievements/the-lighthouse/)
+- [Play in SugarCube](https://danieltalsky.github.io/twine-achievements/the-lighthouse-sugarcube/)
 - [Play in Snowman](https://danieltalsky.github.io/twine-achievements/the-lighthouse-snowman/)
 
-To see how The Lighthouse works in Twine, download the `.twee` file for your format and open it with **Library → Import**. [Harlowe source](examples/the-lighthouse.twee) · [Snowman source](examples/the-lighthouse-snowman.twee) · [Twine import guide](https://twinery.org/reference/en/story-library/creating.html)
+To see how The Lighthouse works in Twine, download the `.twee` file for your format and open it with **Library → Import**. [Harlowe source](examples/the-lighthouse.twee) · [SugarCube source](examples/the-lighthouse-sugarcube.twee) · [Snowman source](examples/the-lighthouse-snowman.twee) · [Twine import guide](https://twinery.org/reference/en/story-library/creating.html)
 
 ### Impasto Pasta
 
 Step inside a series of paintings and see what’s for dinner. Each of the nine endings serves a different Italian pasta dish, complete with an illustrated icon for your achievement list. Can you collect the whole menu?
 
 - [Play in Harlowe](https://danieltalsky.github.io/twine-achievements/impasto-pasta/)
+- [Play in SugarCube](https://danieltalsky.github.io/twine-achievements/impasto-pasta-sugarcube/)
 - [Play in Snowman](https://danieltalsky.github.io/twine-achievements/impasto-pasta-snowman/)
 
 <a id="add-your-first-achievement"></a>
 
 ## How do I put achievements in my game?
 
-These instructions cover **Harlowe 3.3.3** and **Snowman 2.1.1**.
+These instructions cover **Harlowe 3.3.3**, **SugarCube 2.37.3**, and **Snowman 2.1.1**.
 
 ### Install the two files and name the achievement
 
-1. Open your story and check its format under **Story → Details**. If your version is missing, paste its format file URL into **Twine → Story Formats → Add**, then select it in **Story → Details**. [Harlowe 3.3.3 format file](https://raw.githubusercontent.com/klembot/twinejs/2.5.1/public/story-formats/harlowe-3.3.3/format.js) · [Snowman 2.1.1 format file](https://videlais.github.io/story-formats-archive/official/twine2/snowman/2.1.1/format.js)
+1. Open your story and check its format under **Story → Details**. If your version is missing, paste its format file URL into **Twine → Story Formats → Add**, then select it in **Story → Details**. [Harlowe 3.3.3 format file](https://raw.githubusercontent.com/klembot/twinejs/2.5.1/public/story-formats/harlowe-3.3.3/format.js) · [SugarCube 2.37.3 format file](https://cdn.jsdelivr.net/gh/tmedwards/sugarcube-2@v2.37.3/dist/format.js) · [Snowman 2.1.1 format file](https://videlais.github.io/story-formats-archive/official/twine2/snowman/2.1.1/format.js)
 2. Paste the full JavaScript file into **Story → JavaScript** and the full CSS file into **Story → Stylesheet**. On GitHub, click **Raw** to copy each file. [JavaScript](twine-achievements.js) · [CSS](twine-achievements.css)
 3. At the bottom of **Story → JavaScript**, add this definition. The `name` is what players see. The `id` connects the passage to the player’s saved unlock, so keep it stable once you publish.
 
@@ -44,7 +46,7 @@ These instructions cover **Harlowe 3.3.3** and **Snowman 2.1.1**.
    ]);
    ```
 
-Pick a passage where the player earns **The Lantern Lit**, such as the ending where they relight a lighthouse lamp. Follow the passage instructions for your story format. [Harlowe passages](#harlowe-passages) · [Snowman passages](#snowman-passages)
+Pick a passage where the player earns **The Lantern Lit**, such as the ending where they relight a lighthouse lamp. Follow the passage instructions for your story format. [Harlowe passages](#harlowe-passages) · [SugarCube passages](#sugarcube-passages) · [Snowman passages](#snowman-passages)
 
 ### Harlowe passages
 
@@ -62,6 +64,28 @@ Create a passage named `Achievements` and paste in the following. The timer lets
 
 <div data-achievements-list></div>
 <script>setTimeout(() => window.achievements.renderAchievements(), 0);</script>
+```
+
+### SugarCube passages
+
+At the bottom of **Story → JavaScript**, after the achievement definition, add this line once. SugarCube fires `:passagedisplay` when the new passage is on screen, including when a player uses Undo or loads a save. [SugarCube passage events](https://www.motoslave.net/sugarcube/2/docs/#events-navigation-event-passagedisplay)
+
+```js
+$(document).on(":passagedisplay", () => window.achievements.renderAchievements());
+```
+
+In the ending passage, award the achievement with SugarCube’s `<<run>>` macro and add a link to the list.
+
+```text
+<<run window.achievements.unlock("lantern-lit")>>
+[[Achievements]]
+```
+
+Create a passage named `Achievements` with this content. The event handler fills the list every time the player visits.
+
+```html
+<h2>Achievements</h2>
+<div data-achievements-list></div>
 ```
 
 ### Snowman passages
@@ -183,10 +207,17 @@ For an integration that supplies its own story identifier, use `TwineAchievement
 
 ```sh
 tweego -o docs/the-lighthouse/index.html examples/the-lighthouse.twee
+tweego -o docs/the-lighthouse-sugarcube/index.html examples/the-lighthouse-sugarcube.twee
 tweego -o docs/the-lighthouse-snowman/index.html examples/the-lighthouse-snowman.twee
 ```
 
-**Impasto Pasta.** The editable Twee and PNG masters live in the Impasto Pasta project. Run the publish command there, then copy the generated `index.html` and `img/` together into this repository.
+**Impasto Pasta in SugarCube.** Build the SugarCube edition from its [editable Twee](examples/impasto-pasta-sugarcube.twee). It loads the paintings and achievement icons from `../impasto-pasta/img/` relative to its published HTML. Keep that folder alongside the SugarCube edition when hosting it.
+
+```sh
+tweego -o docs/impasto-pasta-sugarcube/index.html examples/impasto-pasta-sugarcube.twee
+```
+
+**Impasto Pasta in Harlowe and Snowman.** The original editable Twee and PNG masters live in the Impasto Pasta project. Run the publish command there, then copy the generated `index.html` and `img/` together into this repository.
 
 | Edition | Publish command | Copy from | Copy to |
 | --- | --- | --- | --- |
